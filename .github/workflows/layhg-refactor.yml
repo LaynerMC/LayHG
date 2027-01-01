@@ -67,11 +67,11 @@ jobs:
           usage = Path("src/main/java/net/laynermc/layhg/UsageStats.java")
           if usage.exists():
               text = usage.read_text(encoding="utf-8")
-              start = text.find("    /**\\n     * @return the scenarios of UHC")
-              end = text.find("    /**\\n     * @return the players (without spectators)", start)
+              start = text.find("    /**\n     * @return the scenarios of UHC")
+              end = text.find("    /**\n     * @return the players (without spectators)", start)
               if start >= 0 and end > start:
                   text = text[:start] + text[end:]
-              text = text.replace("import net.laynermc.layhg.game.VaroGame;\\n", "")
+              text = text.replace("import net.laynermc.layhg.game.VaroGame;\n", "")
               usage.write_text(text, encoding="utf-8")
 
           # Remove stale comments that describe the deleted game modes.
@@ -79,8 +79,8 @@ jobs:
               if base.exists():
                   for path in base.rglob("*.java"):
                       lines = path.read_text(encoding="utf-8").splitlines()
-                      lines = [line for line in lines if not re.search(r"\\b(Varo|UHC|Duels?)\\b|varo|uhc|duel", line, re.I)]
-                      path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+                      lines = [line for line in lines if not re.search(r"\b(Varo|UHC|Duels?)\b|varo|uhc|duel", line, re.I)]
+                      path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
           # English-only config and project branding.
           for base in (Path("src/main/resources"), Path("docs"), Path(".github"), Path(".")):
@@ -110,14 +110,14 @@ jobs:
               for key in ("varo", "uhc", "duels"):
                   start = next((i for i, line in enumerate(lines) if line == key + ":"), -1)
                   if start >= 0:
-                      end = next((i for i in range(start + 1, len(lines)) if re.match(r"^[A-Za-z0-9_-]+:\\s*(?:#.*)?$", lines[i])), len(lines))
+                      end = next((i for i in range(start + 1, len(lines)) if re.match(r"^[A-Za-z0-9_-]+:\s*(?:#.*)?$", lines[i])), len(lines))
                       del lines[start:end]
-              lines = [line for line in lines if not re.match(r"^\\s*-\\s*(?:varo|uhc|duels)\\s*$", line, re.I)]
+              lines = [line for line in lines if not re.match(r"^\s*-\s*(?:varo|uhc|duels)\s*$", line, re.I)]
               lines = [line.replace("survival-games, varo, uhc, duels", "survival-games")
                            .replace("survival-games, varo, uhc", "survival-games")
                            .replace("survival-games, uhc, duels", "survival-games")
                            .replace("survival-games, varo", "survival-games") for line in lines]
-              config.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+              config.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
           # Remove unsupported-mode docs and references from navigation.
           for name in ("varo.md", "uhc.md", "duels.md"):
@@ -126,13 +126,13 @@ jobs:
                   path.unlink()
           nav = Path("mkdocs.yml")
           if nav.exists():
-              nav.write_text("\\n".join(line for line in nav.read_text(encoding="utf-8").splitlines()
-                                          if not re.search(r"varo|uhc|duel", line, re.I)) + "\\n", encoding="utf-8")
+              nav.write_text("\n".join(line for line in nav.read_text(encoding="utf-8").splitlines()
+                                          if not re.search(r"varo|uhc|duel", line, re.I)) + "\n", encoding="utf-8")
 
           # Keep Apache 2.0 upstream attribution while documenting the LayHG fork maintenance.
           Path("NOTICE").write_text(
-              "LayHG is a derivative work of SurvivalGames by Christian34, distributed under Apache License 2.0.\\n"
-              "LaynerMC maintains the LayHG modifications. See LICENSE for the license terms.\\n",
+              "LayHG is a derivative work of SurvivalGames by Christian34, distributed under Apache License 2.0.\n"
+              "LaynerMC maintains the LayHG modifications. See LICENSE for the license terms.\n",
               encoding="utf-8"
           )
 
@@ -145,8 +145,8 @@ jobs:
           # The target is Paper 26.3 only; remove the old 1.21.11 compatibility test source set.
           gradle = Path("build.gradle.kts")
           text = gradle.read_text(encoding="utf-8")
-          text = re.sub(r"// the same tests once more on the oldest supported version[\\s\\S]*?(?=\\ntasks \\{)", "", text)
-          text = re.sub(r"    val test121Task = register<Test>\\(\\"test121\\"\\) \\{[\\s\\S]*?\\n    \\}\\n    check \\{\\n        dependsOn\\(test121Task\\)\\n    \\}\\n", "", text)
+          text = re.sub(r"// the same tests once more on the oldest supported version[\s\S]*?(?=\ntasks \{)", "", text)
+          text = re.sub(r"    val test121Task = register<Test>\(\"test121\"\) \{[\s\S]*?\n    \}\n    check \{\n        dependsOn\(test121Task\)\n    \}\n", "", text)
           text = text.replace('listOf(compileTestJava, named<JavaCompile>("compileTest121Java")).forEach', 'listOf(compileTestJava).forEach')
           gradle.write_text(text, encoding="utf-8")
           PY
