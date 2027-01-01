@@ -93,9 +93,9 @@ class StatsTest extends PluginTestBase {
         assertContains(messages, "#1 Steve - 1");
         assertNotContains(messages, "Alex");
 
-        execute(alex, "sg top deaths survival-games");
-        assertContains(messages(alex), "Top Deaths (Survival Games)");
-        assertContains(messages(alex), "#1 Alex - 1");
+        execute(alex, "sg top wins survival-games");
+        assertContains(messages(alex), "Top Wins (Survival Games)");
+        assertContains(messages(alex), "#1 Steve - 1");
         execute(alex, "sg top points");
         assertContains(messages(alex), "Unknown statistic points");
     }
