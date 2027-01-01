@@ -80,6 +80,7 @@ parties:
   # Native party system (no external party plugin required).
   max-size: 4
   invite-expire-seconds: 60
+  invite-cooldown-seconds: 300
   join-together: true
   same-team: true
 
