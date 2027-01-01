@@ -414,6 +414,15 @@ if restrictions_test.exists():
     test = test.replace('execute(bob, "sg join arena1");', 'execute(bob, "sg join arena2");')
     write(restrictions_test, test)
 
+# Keep the Survival Games replay tests and drop the Varo recording lifecycle tests.
+replay_test = Path("src/test/java/net/laynermc/layhg/replay/ReplayTest.java")
+if replay_test.exists():
+    test = read(replay_test)
+    test = test.replace(f"import {NEW_PACKAGE}.game.VaroGame;\n", "")
+    test = test.replace("GameType.VARO", "GameType.SURVIVAL_GAMES")
+    test = replace_between(test, "    // ---------------------------------------------------------------- Varo", "\n}", "", "Varo replay test section")
+    write(replay_test, test)
+
 # Remove any remaining tests that exercise deleted game modes, preserving shared test coverage.
 legacy_test_pattern = re.compile(r"\b(?:VaroGame|UhcGame|DuelsGame|Backups|PlayHours)\b|GameType\.(?:VARO|UHC|DUELS)|getDuels\(")
 for test_file in Path("src/test/java").rglob("*.java"):
