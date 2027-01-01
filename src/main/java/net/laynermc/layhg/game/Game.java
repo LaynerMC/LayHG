@@ -856,6 +856,10 @@ public abstract class Game {
      * @return false if the player can't change his team now (he got a message why)
      */
     private boolean checkTeamChoice(Player player) {
+        if (!plugin.getPartySupport().canControlTeam(player)) {
+            player.sendMessage(Component.text("Only your party leader can change the party team.", NamedTextColor.RED));
+            return false;
+        }
         if (!canChooseTeams()) {
             player.sendMessage(prefixed(arena.getTeamSize() > 1 ? LangText.TEAMS_LOCKED : LangText.TEAMS_SOLO));
             return false;
