@@ -32,8 +32,8 @@ help_description:
   - 'Beschreibung'
   - 'Description'
 help_title:
-  - 'SurvivalGames help'
-  - 'SurvivalGames-Hilfe'
+  - 'LayHG help'
+  - 'LayHG-Hilfe'
 info_rules_sg:
   - "<gray>Players per team: <yellow>{0}\n<gray>No PvP for the first <yellow>{1} <gray>seconds. One death and you are out!"
   - "<gray>Spieler pro Team: <yellow>{0}\n<gray>Kein PvP in den ersten <yellow>{1} <gray>Sekunden. Ein Tod und du bist raus!"
