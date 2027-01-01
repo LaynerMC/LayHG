@@ -311,7 +311,6 @@ session_started: '<gray>You can play <yellow>{0} <gray>today. You are protected 
 kick_eliminated: '<red>You are out of the game.'
 kick_no_time_left: "<red>Your play time for today is over.\n<gray>You can play again in <yellow>{0}h {1}min<gray>."
 kick_time_over: "<red>Your play time for today is over.\n<gray>You can play again in <yellow>{0}h {1}min<gray>."
-kick_outside_hours: "<red>The Varo can't be played right now.\n<gray>You can play again in <yellow>{0}h {1}min<gray>."
 time_warning: '<red>Your play time ends in <yellow>{0}<red>!'
 actionbar_time_left: '<gray>Play time left: <yellow>{0}'
 actionbar_enemy_nearby: '<red>Enemy nearby - you can''t leave now!'
@@ -858,13 +857,13 @@ command_arena_spawn_clear: 'deletes all spawn points'
 command_arena_players: 'sets the minimum and maximum number of players'
 command_arena_teamsize: 'sets the number of players per team'
 command_arena_border: 'sets the size of the world border (0: none)'
-command_arena_type: 'sets the game type (survival-games, varo)'
+command_arena_type: 'sets the game type (survival-games)'
 command_arena_displayname: 'sets the name shown to the players (reset: the name of the arena)'
 command_arena_creategame: 'creates the game of the arena, also after a restart'
 command_arena_removegame: 'stops the game of the arena and creates no new one'
 command_arena_delete: 'deletes the arena (the map stays)'
 command_game_start: 'starts the game right away (--force: also with fewer players)'
-command_game_stop: 'stops the game (Varo is saved)'
+command_game_stop: 'stops the game'
 command_game_create: 'creates the game of the arena once'
 command_game_revive: 'brings a player who is out back into the game'
 command_game_deathmatch: 'starts the deathmatch right away'

@@ -369,7 +369,7 @@ modules:
 discord:
   enabled: false
   webhook-url: ""
-  events: [ start, win, varo-day, strike, season ]
+  events: [ start, win, season ]
   games: [ survival-games ]
   # the name and picture of the messages (empty: those of the webhook)
   username: ""
@@ -412,9 +412,6 @@ replays:
   # is running only admins (sg.admin) can watch its recordings
   games:
     - survival-games
-    - varo
-    - uhc
-    - duels
   # the newest recordings that are kept per arena (plugins/LayHG/replays), 0: all of them
   keep: 10
   # the replays that can be watched at the same time - every one has its own world
@@ -441,4 +438,5 @@ sentry:
 # to configure the plugin - which files they may change, that they mustn't invent options, ... (the plugin itself
 # doesn't use any AI). false: the files are not written (delete them yourself)
 agent-files: true
+
 
