@@ -1,6 +1,6 @@
 # Configuration
 
-Everything is in `plugins/SurvivalGames/`. After a change run `/sg reload`. New options of an update are added to your
+Everything is in `plugins/LayHG/`. After a change run `/sg reload`. New options of an update are added to your
 files automatically; your values and comments stay.
 
 ## Files of the plugin
@@ -58,9 +58,9 @@ files automatically; your values and comments stay.
 | `stats.rating.games` | `[ survival-games ]` | the game types with an [Elo rating](#rating) |
 | `stats.achievements.enabled` | `true` | the players get [achievements](#achievements) |
 | `update-checker.enabled` | `true` | looks for new releases on GitHub when the server starts and every 6 hours; admins (`sg.admin`) read it when they join |
-| `sentry.enabled` | `true` | anonymous error reports of SurvivalGames to Sentry, see [Privacy](privacy.md) |
+| `sentry.enabled` | `true` | anonymous error reports of LayHG to Sentry, see [Privacy](privacy.md) |
 | `sentry.include-config` | `true` | the reports contain the settings of `config.yml` that differ from the defaults, without passwords, webhooks and addresses |
-| `sentry.lag-threshold` | `1000` | reports where SurvivalGames blocks the server thread for this many milliseconds (lag spikes, freezes), `0`: off |
+| `sentry.lag-threshold` | `1000` | reports where LayHG blocks the server thread for this many milliseconds (lag spikes, freezes), `0`: off |
 | `plugins/bStats/config.yml` | | anonymous statistics ([bStats](https://bstats.org)): servers, players, versions, the settings of the plugin (game types, extras, optional plugins) and how often games and features are used, without any names; `enabled: false` turns them off for all plugins |
 | `rewards.enabled` | `false` | [money](#rewards) for kills, wins and games |
 | `replays.enabled` | `true` | the games are recorded and can be watched again (see [replays](replays.md)) |
@@ -94,15 +94,15 @@ outside of the game types are changed in the file.
 
 ## Configuring with an AI assistant
 
-If you let an AI assistant (Claude Code, Codex, Cursor, ...) change the files, open it in `plugins/SurvivalGames/`.
+If you let an AI assistant (Claude Code, Codex, Cursor, ...) change the files, open it in `plugins/LayHG/`.
 The plugin puts `AGENTS.md` there (and `CLAUDE.md`, which only refers to it): which files may be changed, that every
 option is in `config.yml` and nothing may be invented, which files the plugin overwrites while the server runs, how
 the messages work, ... The plugin itself doesn't use any AI.
 
-The documentation is available for AI assistants as Markdown, too: [`llms.txt`](https://itsthechris07.github.io/SurvivalGames/llms.txt)
-lists the pages, [`llms-full.txt`](https://itsthechris07.github.io/SurvivalGames/llms-full.txt) contains all of them in one
+The documentation is available for AI assistants as Markdown, too: [`llms.txt`](https://itsthechris07.github.io/LayHG/llms.txt)
+lists the pages, [`llms-full.txt`](https://itsthechris07.github.io/LayHG/llms-full.txt) contains all of them in one
 file, the button at the top of every page copies it as Markdown, and `<page>/index.md` is the Markdown version of
-a page (for example [`commands/index.md`](https://itsthechris07.github.io/SurvivalGames/commands/index.md)).
+a page (for example [`commands/index.md`](https://itsthechris07.github.io/LayHG/commands/index.md)).
 
 The files are written again on every start and `/sg reload` (an update brings the notes of its version), so changes
 in them are lost. `agent-files: false` in `config.yml` stops writing them; delete them yourself then.
@@ -143,7 +143,7 @@ If the variable isn't set, the console warns once (with the name of the variable
 empty. The name is up to you, `SG_MYSQL_PASSWORD` is only an example.
 
 !!! tip
-    Create a database user of its own for SurvivalGames that only has rights on its database, not `root`. If the
+    Create a database user of its own for LayHG that only has rights on its database, not `root`. If the
     password gets out anyway, nothing else is at risk:
 
     ```sql

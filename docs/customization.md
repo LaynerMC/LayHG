@@ -6,7 +6,7 @@ Set `language` in `config.yml` and run `/sg reload`:
 
 - `en`: English (`messages.yml`)
 - `de`: German (`messages_de.yml`)
-- your own language: put a translated `messages_<language>.yml` (e.g. `messages_fr.yml`) into `plugins/SurvivalGames` and set
+- your own language: put a translated `messages_<language>.yml` (e.g. `messages_fr.yml`) into `plugins/LayHG` and set
   `language: fr`. Texts missing in your file are English.
 
 ## Changing texts

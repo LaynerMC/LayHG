@@ -5,11 +5,11 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Thanks for reporting! Please check the [FAQ](https://itsthechris07.github.io/SurvivalGames/faq/) first.
+      value: Thanks for reporting! Please check the [FAQ](https://itsthechris07.github.io/LayHG/faq/) first.
   - type: input
     id: version
     attributes:
-      label: SurvivalGames version
+      label: LayHG version
       description: `/sg debug` shows it.
     validations:
       required: true

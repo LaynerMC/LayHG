@@ -1,6 +1,6 @@
-# SurvivalGames
+# LayHG
 
-![SurvivalGames](assets/banner.png)
+![LayHG](assets/banner.png)
 
 **Survival Games**, **Varo**, **UHC** and **Duels** for Paper: several games next to each other on one server, or one game per server in
 a network.
@@ -45,4 +45,4 @@ a network.
   Multiverse, see [Integrations](integrations.md)
 - for a network: [Velocity](https://papermc.io/software/velocity) (or BungeeCord)
 
-Found a bug or have an idea? Open an [issue on GitHub](https://github.com/itsthechris07/SurvivalGames/issues).
+Found a bug or have an idea? Open an [issue on GitHub](https://github.com/itsthechris07/LayHG/issues).

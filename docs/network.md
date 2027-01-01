@@ -40,7 +40,7 @@ network:
   reads it.
 
 !!! tip "Same maps everywhere"
-    Copy `plugins/SurvivalGames` (with `arenas.yml` and `maps/`) to all game servers, then set `network.arena` on each.
+    Copy `plugins/LayHG` (with `arenas.yml` and `maps/`) to all game servers, then set `network.arena` on each.
 
 ## Lobby server
 

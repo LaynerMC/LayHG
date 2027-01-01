@@ -5,8 +5,8 @@
 The server needs Paper or Purpur 1.21.11 to 26.3 and **Java 25**, also for Paper 1.21.11, which itself still runs on
 Java 21 (see [requirements](index.md#requirements)).
 
-1. Download `SurvivalGames-<version>.jar` and put it into the `plugins` folder of your server.
-2. Start the server. The plugin creates `plugins/SurvivalGames/` with `config.yml`, `loot.yml`, the messages and the
+1. Download `LayHG-<version>.jar` and put it into the `plugins` folder of your server.
+2. Start the server. The plugin creates `plugins/LayHG/` with `config.yml`, `loot.yml`, the messages and the
    folder `maps/`.
 3. Choose how the server runs (`network.mode` in [`config.yml`](configuration.md)):
     - `standalone` (default): the games run on this server next to everything else. Players who aren't in a game
@@ -30,7 +30,7 @@ All setup commands need the permission `sg.admin` (operators have it).
 
 Every arena plays on a map: a world folder that stays untouched; each game plays in a copy of it.
 
-- **Your own map:** put the world folder into `plugins/SurvivalGames/maps/<name>` and run `/sg arena create <name>`.
+- **Your own map:** put the world folder into `plugins/LayHG/maps/<name>` and run `/sg arena create <name>`.
 - **A world of the server:** `/sg arena create <name> --world <world>` copies it into `maps/`.
 - **Another arena's map:** `/sg arena create <name> --map <map>`; several arenas can share one map.
 - **A generated world:** `/sg arena create <name> --generate [--seed <seed>]`: a new random world for every game
@@ -50,7 +50,7 @@ takes long to copy (or is bigger than 50 MB before its first copy) gets a note i
 - chunks far outside the world border of all arenas that use the map (the border plus the view distance around it
   are kept). A map without a border, and the lobby world, keep all of their chunks with blocks.
 
-The region files that change are saved in `plugins/SurvivalGames/backups/maps/` first: to undo it, unzip the backup
+The region files that change are saved in `plugins/LayHG/backups/maps/` first: to undo it, unzip the backup
 into the folder of the map (where its `region` folder is). Once empty chunks have been removed, the copies of the
 map keep the chunks that aren't in it empty instead of generating terrain there (`sg-map.yml` in the map). If you make
 a world border bigger after trimming, the area beyond it is generated anew.

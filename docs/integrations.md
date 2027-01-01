@@ -1,6 +1,6 @@
 # Integrations
 
-SurvivalGames works on its own. If one of these plugins is installed, it is used automatically; nothing has to be
+LayHG works on its own. If one of these plugins is installed, it is used automatically; nothing has to be
 turned on.
 
 | Plugin | What it is used for |

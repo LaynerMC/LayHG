@@ -81,7 +81,7 @@ replays:
   max-playbacks: 2
 ```
 
-The recordings are saved as compressed files `plugins/SurvivalGames/replays/<id>.sgr`. In a [network](network.md)
+The recordings are saved as compressed files `plugins/LayHG/replays/<id>.sgr`. In a [network](network.md)
 the recordings are on the server the game was played on.
 
 ## What a replay doesn't show
