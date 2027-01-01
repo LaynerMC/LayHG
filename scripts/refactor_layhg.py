@@ -314,36 +314,54 @@ if nav.exists():
     write(nav, "\n".join(line for line in read(nav).splitlines()
                           if not re.search(r"varo|uhc|duel", line, re.I)) + "\n")
 
-# Restore an English-only message set without truncating unrelated Survival Games messages.
-messages_path = Path("src/main/resources/messages.yml")
-if messages_path.exists():
+# Keep both shipped translations and filter only keys belonging to removed modes/features.
+obsolete_key = lambda key: bool(re.search(
+    r"varo|uhc|duel|backup|strike|strikes|time_left|info_day|command_time|game_reset|game_restore",
+    key, re.I)) or key == "kick_outside_hours"
+for messages_path in (Path("src/main/resources/messages.yml"), Path("src/main/resources/messages_de.yml")):
+    if not messages_path.exists():
+        continue
     lines = read(messages_path).replace("SurvivalGames", "LayHG").replace("Christian34", "LaynerMC").splitlines()
-    obsolete = {"info_day", "time_left", "edit_varo_in_use", "varo_stopped", "only_varo",
-                "varo_started", "varo_peaceful", "varo_play_hours", "varo_play_hours_over",
-                "varo_opens", "varo_started_closed", "varo_pvp_enabled", "varo_inactive_out",
-                "varo_coordinates_title", "varo_coordinates_entry", "gui_control_stop_varo_lore",
-                "replay_name_varo", "replay_running_varo", "replay_no_backup", "command_time",
-                "command_strikes", "command_game_reset", "command_game_strike", "command_game_unstrike",
-                "command_game_strikes", "command_game_backup", "command_game_backups",
-                "command_game_restore", "kick_outside_hours"}
     cleaned = []
     skip = False
     for line in lines:
         key_match = re.match(r"^([A-Za-z0-9_-]+):", line)
         if key_match:
-            key = key_match.group(1)
-            skip = bool(re.search(r"varo|uhc|duel", key, re.I) or key in obsolete)
+            skip = obsolete_key(key_match.group(1))
         if skip:
             continue
         if line.startswith("#") and re.search(r"\b(varo|uhc|duel)\b", line, re.I):
             continue
         cleaned.append(line)
-    write(messages_path, "\n".join(cleaned) + "\n")
-    text = read(messages_path)
+    text = "\n".join(cleaned) + "\n"
     text = text.replace(", a saved Varo and its world are deleted", "")
     text = text.replace("sets the game type (survival-games, varo)", "sets the game type (survival-games)")
     text = text.replace("stops the game (Varo is saved)", "stops the game")
     write(messages_path, text)
+
+outdated_path = Path("src/main/resources/messages-outdated.yml")
+if outdated_path.exists():
+    lines = read(outdated_path).splitlines()
+    cleaned = []
+    skip = False
+    for line in lines:
+        key_match = re.match(r"^([A-Za-z0-9_-]+):", line)
+        if key_match:
+            skip = obsolete_key(key_match.group(1))
+        if not skip:
+            cleaned.append(line)
+    write(outdated_path, "\n".join(cleaned) + "\n")
+
+lang_path = Path("src/main/java/net/laynermc/layhg/lib/lang/LangText.java")
+if lang_path.exists():
+    lines = read(lang_path).splitlines()
+    cleaned = []
+    for line in lines:
+        key_match = re.match(r'^\s*[A-Z0-9_]+\("([^"]+)"\),?$', line)
+        if key_match and obsolete_key(key_match.group(1)):
+            continue
+        cleaned.append(line)
+    write(lang_path, "\n".join(cleaned) + "\n")
 
 # Branding in text resources; preserve original author attribution in source and NOTICE.
 for base in (Path("src/main/resources"), Path("docs"), Path(".github"), Path(".")):
@@ -358,10 +376,6 @@ for base in (Path("src/main/resources"), Path("docs"), Path(".github"), Path("."
             continue
         content = content.replace("SurvivalGames", "LayHG")
         write(path, content)
-
-german = Path("src/main/resources/messages_de.yml")
-if german.exists():
-    german.unlink()
 
 # Disable upstream Sentry and bStats collection; the plugin has no LayHG-owned telemetry project yet.
 telemetry = main_root / "Telemetry.java"
