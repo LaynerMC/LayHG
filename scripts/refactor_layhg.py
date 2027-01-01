@@ -285,11 +285,17 @@ if config_path.exists():
             end = next((i for i in range(start + 1, len(lines))
                         if re.match(r"^[A-Za-z0-9_-]+:\s*(?:#.*)?$", lines[i])), len(lines))
             del lines[start:end]
-    lines = [line for line in lines if not re.match(r"^\s*-\s*(?:varo|uhc|duels)\s*$", line, re.I)]
-    lines = [line.replace("survival-games, varo, uhc, duels", "survival-games")
-                 .replace("survival-games, varo, uhc", "survival-games")
-                 .replace("survival-games, uhc, duels", "survival-games")
-                 .replace("survival-games, varo", "survival-games") for line in lines]
+    cleaned = []
+    for line in lines:
+        match = re.match(r"^(\\s*games:\\s*)\\[(.*)\\](\\s*(?:#.*)?)$", line)
+        if match:
+            values = [value.strip() for value in match.group(2).split(",")
+                      if value.strip() and value.strip().lower() not in {"varo", "uhc", "duels"}]
+            line = match.group(1) + ("[ " + ", ".join(values) + " ]" if values else "[]") + match.group(3)
+        if re.match(r"^\\s*#.*\\b(varo|uhc|duels?)\\b", line, re.I):
+            continue
+        cleaned.append(line)
+    lines = cleaned
     write(config_path, "\n".join(lines) + "\n")
 
 # Remove unsupported mode docs and their navigation entries.
@@ -301,6 +307,32 @@ nav = Path("mkdocs.yml")
 if nav.exists():
     write(nav, "\n".join(line for line in read(nav).splitlines()
                           if not re.search(r"varo|uhc|duel", line, re.I)) + "\n")
+
+# Restore an English-only message set without truncating unrelated Survival Games messages.
+messages_path = Path("src/main/resources/messages.yml")
+if messages_path.exists():
+    lines = read(messages_path).replace("SurvivalGames", "LayHG").replace("Christian34", "LaynerMC").splitlines()
+    obsolete = {"info_day", "time_left", "edit_varo_in_use", "varo_stopped", "only_varo",
+                "varo_started", "varo_peaceful", "varo_play_hours", "varo_play_hours_over",
+                "varo_opens", "varo_started_closed", "varo_pvp_enabled", "varo_inactive_out",
+                "varo_coordinates_title", "varo_coordinates_entry", "gui_control_stop_varo_lore",
+                "replay_name_varo", "replay_running_varo", "replay_no_backup", "command_time",
+                "command_strikes", "command_game_reset", "command_game_strike", "command_game_unstrike",
+                "command_game_strikes", "command_game_backup", "command_game_backups",
+                "command_game_restore"}
+    cleaned = []
+    skip = False
+    for line in lines:
+        key_match = re.match(r"^([A-Za-z0-9_-]+):", line)
+        if key_match:
+            key = key_match.group(1)
+            skip = bool(re.search(r"varo|uhc|duel", key, re.I) or key in obsolete)
+        if skip:
+            continue
+        if line.startswith("#") and re.search(r"\\b(varo|uhc|duel)\\b", line, re.I):
+            continue
+        cleaned.append(line)
+    write(messages_path, "\\n".join(cleaned) + "\\n")
 
 # Branding in text resources; preserve original author attribution in source and NOTICE.
 for base in (Path("src/main/resources"), Path("docs"), Path(".github"), Path(".")):

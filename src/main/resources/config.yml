@@ -5,7 +5,24 @@
 # +------------------------------------------------------+ #
 ############################################################
 
-# LayHG ships English messages only.
+# language of the messages: en (messages.yml) or de (messages_de.yml) - other languages: put a translated
+# messages_<language>.yml into the plugin folder (missing texts are English); /sg reload after a change
+language: en
+# texts use MiniMessage (<red>, <bold>, <#ff8800>, <gradient:aqua:blue>, ... see https://docs.papermc.io/adventure/minimessage/format),
+# old color codes (&c) still work - the same goes for messages.yml
+# in front of all messages (leave it empty for none)
+prefix: "<dark_gray>[<gold>SG<dark_gray>]"
+# the date of /sg lastseen (https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/format/DateTimeFormatter.html)
+date-format: "dd.MM.yyyy HH:mm"
+# the sidebar of the players in a game (players, team, kills, countdowns, play time left)
+scoreboard: true
+
+# the statistics of the players per game type (games, wins, kills, deaths): /sg stats, /sg top and the placeholders
+# %sg_stats_...% and %sg_top_...%
+stats:
+  enabled: true
+  # file: plugins/SurvivalGames/stats.yml
+  # mysql: a MySQL/MariaDB database - the servers of a network share the statistics this way (/sg reload after a change)
   # every value can refer to an environment variable, so the password doesn't have to be in this file:
   # password: "${SG_MYSQL_PASSWORD}" - best with a MySQL user of its own that only has rights on this database
   storage: file
@@ -186,7 +203,7 @@ modules:
     # brewed or drunk (strength also bans strong_strength and long_strength), enchantments are lowered to their limit
     # (0: banned) - e.g. banned-items: [ totem_of_undying, end_crystal ], max-enchantments: { sharpness: 3 }
     enabled: true
-    games: [ varo ]
+    games: []
     banned-items: [ ]
     banned-potions: [ ]
     max-enchantments: { }
@@ -207,7 +224,7 @@ modules:
   backpack:
     # a crafted backpack (leather around a chest, a diamond at the bottom)
     enabled: true
-    games: [ varo ]
+    games: []
     # team: the team shares one backpack, player: everybody has their own
     type: team
     # rows of the backpack (1-6)
@@ -215,16 +232,15 @@ modules:
   chest-lock:
     # a sign with [Lock] in the first line on a chest (barrel, furnace, ...) locks it for the own team
     enabled: true
-    games: [ varo ]
+    games: []
   gravity-grenade:
     # crafted from a snowball, TNT and an ender pearl: tears out the blocks where it lands and pulls them and the
     # players nearby into one point (radius in blocks, 1-8)
     enabled: true
-    games: [ varo, survival-games ]
+    games: [ survival-games ]
     radius: 6
   tracker:
     # a compass that points at the nearest enemy (holding it shows his name and distance) - Survival Games: everybody
-    # alive gets one when the grace period is over, Varo: on the spawn point
     enabled: true
     games: [ survival-games ]
   supply-drop:
@@ -240,7 +256,7 @@ modules:
   toxic-rain:
     # some rains hurt everybody under the open sky (never kills)
     enabled: true
-    games: [ varo ]
+    games: []
     # chance (percent) that a rain is toxic
     chance: 30
     # damage every 2 seconds (2 = one heart)
@@ -272,7 +288,6 @@ modules:
     # spectators (also players who are out) bet money (economy plugin via Vault) on the winner: /sg bet <player>
     # <amount> bets on his team. The odds come from the Elo ratings of the teams alive (minus the margin of the house)
     # and stay as they were when the bet was placed - bets on the winners pay amount * odds, a draw or a stopped round
-    # pays everything back (also the bets of a Varo when the server restarts)
     enabled: false
     games: [ survival-games ]
     min: 10
@@ -299,7 +314,6 @@ modules:
     games: [ survival-games ]
     damage: 2.0
   fallen:
-    # a cannon shot everybody in the game hears for every player who is out, every ... minutes (0: never, Varo: when
     # a new day begins) a list of the players who have fallen since the last one
     enabled: false
     games: [ survival-games ]
@@ -355,9 +369,7 @@ modules:
 discord:
   enabled: false
   webhook-url: ""
-  # start, win, elimination, varo-day, strike, achievement, season
   events: [ start, win, varo-day, strike, season ]
-  # the game types that are posted (survival-games)
   games: [ survival-games ]
   # the name and picture of the messages (empty: those of the webhook)
   username: ""
@@ -368,7 +380,6 @@ discord:
 rewards:
   enabled: false
   kill: 5
-  # every player of the winning team (also offline in a Varo)
   win: 50
   # every player who took part, at the end of the game
   game: 10
@@ -398,26 +409,24 @@ npcs:
 # the messages of the game - in a copy of the map, with pause, speed and jumps (permission sg.replay)
 replays:
   enabled: true
-  # the game types that are recorded - a Varo gets one recording per day and is played in the backup of the world from
-  # the beginning of that day (varo.backups, they have to be kept at least as long as the recordings); while a Varo
   # is running only admins (sg.admin) can watch its recordings
   games:
     - survival-games
-
-
-
-  # the newest recordings that are kept per arena (plugins/LayHG/replays), 0: all of them
+    - varo
+    - uhc
+    - duels
+  # the newest recordings that are kept per arena (plugins/SurvivalGames/replays), 0: all of them
   keep: 10
   # the replays that can be watched at the same time - every one has its own world
   max-playbacks: 2
 
-# checks GitHub for new versions of LayHG (at the start and every 6 hours) and tells the console and the
+# checks GitHub for new versions of SurvivalGames (at the start and every 6 hours) and tells the console and the
 # admins (sg.admin) every time they join - only the list of releases is requested, nothing is sent about the server
 # (the anonymous statistics of bStats are disabled in plugins/bStats/config.yml)
 update-checker:
   enabled: true
 
-# anonymous error reports to Sentry, so bugs of LayHG get fixed: only errors in the code of LayHG,
+# anonymous error reports to Sentry, so bugs of SurvivalGames get fixed: only errors in the code of SurvivalGames,
 # without player names, uuids or the address of the server - set to false to send nothing
 # (the anonymous statistics of bStats are disabled in plugins/bStats/config.yml)
 sentry:
@@ -432,3 +441,4 @@ sentry:
 # to configure the plugin - which files they may change, that they mustn't invent options, ... (the plugin itself
 # doesn't use any AI). false: the files are not written (delete them yourself)
 agent-files: true
+
