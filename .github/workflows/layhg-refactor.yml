@@ -79,7 +79,7 @@ jobs:
               if base.exists():
                   for path in base.rglob("*.java"):
                       lines = path.read_text(encoding="utf-8").splitlines()
-                      lines = [line for line in lines if not re.search(r"\b(Varo|UHC|Duels?)\b|varo|uhc|duel", line, re.I)]
+                      lines = [line for line in lines if not (line.lstrip().startswith(("//", "*", "/**")) and re.search(r"\b(Varo|UHC|Duels?)\b|varo|uhc|duel", line, re.I))]
                       path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
           # English-only config and project branding.
