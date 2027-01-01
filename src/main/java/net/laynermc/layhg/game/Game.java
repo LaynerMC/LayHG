@@ -545,6 +545,7 @@ public abstract class Game {
             onJoinRunning(gamePlayer);
         }
         plugin.updateVisibility();
+        plugin.getPartySupport().onLeaderJoined(player, this);
         return true;
     }
 
