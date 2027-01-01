@@ -8,7 +8,7 @@ main: net.laynermc.layhg.LayHG
 api-version: "26.3"
 # commands are registered by cloud (commands/CommandManager)
 
-softdepend: [Vault, PlaceholderAPI, MiniPlaceholders, Parties, Spigot-Party-API-PAF, Citizens, FancyNpcs, floodgate, TAB, Essentials, Multiverse-Core, Multiverse-Inventories, EasyPrefix]
+softdepend: [Vault, PlaceholderAPI, MiniPlaceholders, Citizens, FancyNpcs, floodgate, TAB, Essentials, Multiverse-Core, Multiverse-Inventories, EasyPrefix]
 
 permissions:
   sg.admin:
