@@ -76,6 +76,12 @@ network:
     - name: sg-1
       address: localhost:25566
 
+parties:
+  # Native party system (no external party plugin required).
+  max-size: 4
+  invite-expire-seconds: 60
+  join-together: true
+
 teams:
   # players can create teams with /sg team create (otherwise only admins with /sg game <arena> team create)
   players-can-create: true
