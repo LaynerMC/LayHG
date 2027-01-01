@@ -259,7 +259,7 @@ edit("replay/ReplayMenus.java", lambda s:
 for base in (Path("src/main/java"), Path("src/test/java")):
     for path in base.rglob("*.java"):
         content = read(path)
-        content = re.sub(r"^import .*\\.(?:VaroGame|Backups|PlayHours|UhcGame|Duels|DuelsGame);\\n", "", content, flags=re.M)
+        content = re.sub(r"^import .*\.(?:VaroGame|Backups|PlayHours|UhcGame|Duels|DuelsGame);\n", "", content, flags=re.M)
         write(path, content)
 
 # The command class was renamed along with the plugin identity.
@@ -283,14 +283,14 @@ if config_path.exists():
         start = next((i for i, line in enumerate(lines) if line == key + ":"), -1)
         if start >= 0:
             end = next((i for i in range(start + 1, len(lines))
-                        if re.match(r"^[A-Za-z0-9_-]+:\\s*(?:#.*)?$", lines[i])), len(lines))
+                        if re.match(r"^[A-Za-z0-9_-]+:\s*(?:#.*)?$", lines[i])), len(lines))
             del lines[start:end]
-    lines = [line for line in lines if not re.match(r"^\\s*-\\s*(?:varo|uhc|duels)\\s*$", line, re.I)]
+    lines = [line for line in lines if not re.match(r"^\s*-\s*(?:varo|uhc|duels)\s*$", line, re.I)]
     lines = [line.replace("survival-games, varo, uhc, duels", "survival-games")
                  .replace("survival-games, varo, uhc", "survival-games")
                  .replace("survival-games, uhc, duels", "survival-games")
                  .replace("survival-games, varo", "survival-games") for line in lines]
-    write(config_path, "\\n".join(lines) + "\\n")
+    write(config_path, "\n".join(lines) + "\n")
 
 # Remove unsupported mode docs and their navigation entries.
 for name in ("varo.md", "uhc.md", "duels.md"):
@@ -299,8 +299,8 @@ for name in ("varo.md", "uhc.md", "duels.md"):
         doc.unlink()
 nav = Path("mkdocs.yml")
 if nav.exists():
-    write(nav, "\\n".join(line for line in read(nav).splitlines()
-                          if not re.search(r"varo|uhc|duel", line, re.I)) + "\\n")
+    write(nav, "\n".join(line for line in read(nav).splitlines()
+                          if not re.search(r"varo|uhc|duel", line, re.I)) + "\n")
 
 # Branding in text resources; preserve original author attribution in source and NOTICE.
 for base in (Path("src/main/resources"), Path("docs"), Path(".github"), Path(".")):
@@ -330,8 +330,8 @@ if telemetry.exists():
 
 # Keep Apache 2.0 attribution explicit.
 Path("NOTICE").write_text(
-    "LayHG is a derivative work of SurvivalGames by Christian34, distributed under Apache License 2.0.\\n"
-    "LaynerMC maintains the LayHG modifications. See LICENSE for the license terms.\\n",
+    "LayHG is a derivative work of SurvivalGames by Christian34, distributed under Apache License 2.0.\n"
+    "LaynerMC maintains the LayHG modifications. See LICENSE for the license terms.\n",
     encoding="utf-8"
 )
 
@@ -339,7 +339,7 @@ Path("NOTICE").write_text(
 for path in (Path("src/main/java"), Path("src/test/java")):
     for file in path.rglob("*.java"):
         content = read(file)
-        if re.search(r"GameType\\.(?:VARO|UHC|DUELS)|VaroGame|UhcGame|DuelsGame|Backups|PlayHours|getDuels\\(", content):
+        if re.search(r"GameType\.(?:VARO|UHC|DUELS)|VaroGame|UhcGame|DuelsGame|Backups|PlayHours|getDuels\(", content):
             raise RuntimeError(f"Legacy mode reference remains in {file}")
 
 print("LayHG source namespace and Survival Games-only cleanup completed.")
