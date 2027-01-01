@@ -5,7 +5,6 @@ import com.christian34.survivalgames.SurvivalGames;
 import com.christian34.survivalgames.files.FileManager;
 import com.christian34.survivalgames.game.Game;
 import com.christian34.survivalgames.game.GameType;
-import com.christian34.survivalgames.game.VaroGame;
 import com.christian34.survivalgames.lib.Tasks;
 import com.christian34.survivalgames.user.GamePlayer;
 import org.bukkit.Bukkit;
@@ -126,13 +125,11 @@ public class ArenaManager {
     }
 
     /**
-     * removes the arena from arenas.yml and deletes a saved Varo with its world (the map stays in maps/)
+     * Removes the arena from arenas.yml (the map stays in maps/).
      */
     public void delete(Arena arena) {
         plugin.getGameManager().discardPrepared(arena);
         arena.createWorld(arena.getName(), true).delete();
-        File game = VaroGame.getFile(arena);
-        if (game.isFile() && !game.delete()) Debug.warn("Couldn't delete " + game);
         arenas.remove(key(arena.getName()));
         plugin.getFileManager().getArenasFile().set(arena.getName(), null);
     }
