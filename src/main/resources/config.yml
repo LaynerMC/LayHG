@@ -344,6 +344,7 @@ modules:
     # name: the settings of survival-games it changes (the description is the message quell_rule_<name>, otherwise
     # the name)
     rules:
+      kits: {}
       no-grace: { grace-period: 0 }
       nowhere-to-hide: { reveal: { minutes: 1, interval: 30 } }
       sudden-border: { world-border: { shrink-after: 1, shrink-minutes: 5 } }
@@ -438,3 +439,18 @@ sentry:
 # to configure the plugin - which files they may change, that they mustn't invent options, ... (the plugin itself
 # doesn't use any AI). false: the files are not written (delete them yourself)
 agent-files: true
+
+# Scenario voting is independent of team size. One vote per player; ties are random.
+scenario-voting:
+  enabled: true
+  title: "&8Scenario Voting"
+  vote-lore: "&7Votes: &f{votes}"
+  voted: "&aVoted for {scenario}."
+  options: [normal, kits, no-grace, nowhere-to-hide, sudden-border, no-refill]
+  items:
+    normal: { material: GRASS_BLOCK, name: "&aClassic" }
+    kits: { material: CHEST, name: "&eKits" }
+    no-grace: { material: IRON_SWORD, name: "&cNo Grace" }
+    nowhere-to-hide: { material: COMPASS, name: "&eNowhere to Hide" }
+    sudden-border: { material: ENDER_PEARL, name: "&5Sudden Border" }
+    no-refill: { material: BARREL, name: "&6No Refill" }

@@ -151,7 +151,8 @@ public class Kits extends GameModule {
      */
     @Override
     public boolean isUsed(@Nullable Game game) {
-        return game != null && !kits.isEmpty() && isEnabled(game);
+        return game instanceof net.laynermc.layhg.game.SurvivalGame survival
+                && "kits".equalsIgnoreCase(survival.getQuell()) && !kits.isEmpty() && isEnabled(game);
     }
 
     /**

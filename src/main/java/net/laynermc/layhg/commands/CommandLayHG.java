@@ -82,6 +82,35 @@ public class CommandLayHG {
         }
     }
 
+    @Command(ROOT + " scenarios")
+    @CommandDescription("Open the scenario voting menu")
+    public void scenariosCmd(Player player) {
+        if (!(plugin().getUser(player).getGame() instanceof SurvivalGame game)
+                || game.getState() != GameState.LOBBY || !game.scenarioVotingEnabled()
+                || game.getParticipant(player.getUniqueId()) == null) return;
+        net.laynermc.layhg.lib.Menu menu = new net.laynermc.layhg.lib.Menu(
+                net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacyAmpersand()
+                        .deserialize(plugin().getFileManager().getConfigFile().getString("scenario-voting.title", "&8Scenario Voting")));
+        for (String rule : game.scenarioOptions()) {
+            if (!rule.equalsIgnoreCase("normal") && plugin().getQuell().find(rule) == null) continue;
+            String path = "scenario-voting.items." + rule;
+            org.bukkit.Material material = org.bukkit.Material.matchMaterial(plugin().getFileManager().getConfigFile().getString(path + ".material", "PAPER"));
+            if (material == null || !material.isItem()) material = org.bukkit.Material.PAPER;
+            String name = plugin().getFileManager().getConfigFile().getString(path + ".name", rule);
+            String lore = plugin().getFileManager().getConfigFile().getString("scenario-voting.vote-lore", "&7Votes: &f{votes}");
+            var serializer = net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacyAmpersand();
+            menu.button(org.bukkit.inventory.ItemStack.of(material), serializer.deserialize(name),
+                    java.util.List.of(serializer.deserialize(lore.replace("{votes}", Integer.toString(game.scenarioVotes(rule))))),
+                    clicker -> {
+                        if (game.voteScenario(clicker, rule)) {
+                            String message = plugin().getFileManager().getConfigFile().getString("scenario-voting.voted", "&aVoted for {scenario}.");
+                            clicker.sendMessage(serializer.deserialize(message.replace("{scenario}", name)));
+                        }
+                    });
+        }
+        menu.show(player);
+    }
+
     @Command(ROOT + " games")
     @CommandDescription("command_games")
     public void gamesCmd(Player player) {

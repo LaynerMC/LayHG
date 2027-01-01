@@ -53,6 +53,40 @@ public class SurvivalGame extends RoundGame {
     @Nullable
     private ConfigurationSection quellSettings;
 
+    // Votes are scoped to this lobby and discarded with the game.
+    private final java.util.Map<java.util.UUID, String> scenarioVotes = new java.util.HashMap<>();
+
+    public boolean voteScenario(Player player, String rule) {
+        if (getState() != GameState.LOBBY || getParticipant(player.getUniqueId()) == null) return false;
+        if (!scenarioOptions().contains(rule)) return false;
+        scenarioVotes.put(player.getUniqueId(), rule);
+        return true;
+    }
+
+    public java.util.List<String> scenarioOptions() {
+        return plugin.getFileManager().getConfigFile().getStringList("scenario-voting.options");
+    }
+
+    public int scenarioVotes(String rule) {
+        return (int) scenarioVotes.values().stream().filter(rule::equals).count();
+    }
+
+    public boolean scenarioVotingEnabled() {
+        return plugin.getFileManager().getConfigFile().getBoolean("scenario-voting.enabled", true);
+    }
+
+    private void finishScenarioVoting() {
+        if (!scenarioVotingEnabled() || scenarioVotes.isEmpty()) return;
+        java.util.List<String> options = scenarioOptions().stream()
+                .filter(rule -> rule.equalsIgnoreCase("normal") || plugin.getQuell().find(rule) != null)
+                .toList();
+        int best = options.stream().mapToInt(this::scenarioVotes).max().orElse(0);
+        if (best == 0) return;
+        java.util.List<String> winners = options.stream().filter(rule -> scenarioVotes(rule) == best).toList();
+        String winner = winners.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(winners.size()));
+        setQuell(winner.equalsIgnoreCase("normal") ? null : plugin.getQuell().find(winner));
+    }
+
     public SurvivalGame(LayHG plugin, Arena arena) {
         super(plugin, arena);
         setQuell(plugin.getQuell().nextRound(arena));
@@ -157,6 +191,7 @@ public class SurvivalGame extends RoundGame {
 
     @Override
     public void start() {
+        finishScenarioVoting();
         if (getMapVoting() != null) {
             Game next = finishVoting();
             if (next != this) {
