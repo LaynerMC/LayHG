@@ -438,5 +438,3 @@ sentry:
 # to configure the plugin - which files they may change, that they mustn't invent options, ... (the plugin itself
 # doesn't use any AI). false: the files are not written (delete them yourself)
 agent-files: true
-
-
