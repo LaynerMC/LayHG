@@ -17,11 +17,13 @@ public final class PartyManager {
     private final Set<UUID> chatOn=ConcurrentHashMap.newKeySet();
     private int maxSize=4, inviteSeconds=60;
     public PartyManager(LayHG plugin){this.plugin=plugin;reload();}
-    public void reload(){var c=plugin.getFileManager().getConfigFile();maxSize=Math.max(2,c.getInt("parties.max-size",4));inviteSeconds=Math.max(10,c.getInt("parties.invite-expire-seconds",60));}
+    public void reload(){var c=plugin.getFileManager().getConfigFile();maxSize=Math.max(2,c.getInt("parties.max-size"));inviteSeconds=Math.max(10,c.getInt("parties.invite-expire-seconds"));}
     public Party getParty(UUID id){return parties.get(id);}
     public Party getParty(Player p){return getParty(p.getUniqueId());}
     public boolean isPartyChatOn(UUID id){return chatOn.contains(id);}
-    public UUID getTeamParty(Player p){Party party=getParty(p);return party==null?null:party.getLeader();}
+    public UUID getTeamParty(Player p){Party party=getParty(p);return party==null||!plugin.getFileManager().getConfigFile().getBoolean("parties.same-team")?null:party.getLeader();}
+    public List<Player> getFollowers(Player leader){Party party=getParty(leader);if(party==null||!party.isLeader(leader.getUniqueId())||!plugin.getFileManager().getConfigFile().getBoolean("parties.join-together"))return List.of();return party.onlineMembers().stream().filter(member->!member.equals(leader)).toList();}
+    public int getPartySize(Player player){Party party=getParty(player);return party==null?1:party.size();}
     public boolean canControlTeam(Player p){Party party=getParty(p);return party==null||party.isLeader(p.getUniqueId());}
     private String prefix(){return "§8[§bParty§8] §7";}
     private void msg(Player p,String s){p.sendMessage(LegacyComponentSerializer.legacySection().deserialize(prefix()+s));}
@@ -55,7 +57,7 @@ public final class PartyManager {
     public void onJoin(Player p){Party party=getParty(p);if(party!=null)broadcast(party,p.getName()+" reconnected.");}
     public void onLeaderJoined(Player leader, net.laynermc.layhg.game.Game game){
         Party party=getParty(leader);if(party==null||!party.isLeader(leader.getUniqueId()))return;
-        if(!plugin.getFileManager().getConfigFile().getBoolean("parties.join-together", true))return;
+        if(!plugin.getFileManager().getConfigFile().getBoolean("parties.join-together"))return;
         for(Player member:party.onlineMembers()){if(member.equals(leader))continue;var user=plugin.getUser(member);if(user.getGame()!=null)continue;if(game.getState()!=net.laynermc.layhg.game.GameState.LOBBY||game.getParticipants().size()>=game.getMaxPlayers())break;game.join(user);}
     }
 }
