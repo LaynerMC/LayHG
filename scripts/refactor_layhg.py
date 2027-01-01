@@ -98,7 +98,6 @@ edit("LayHG.java", lambda s:
 # Varo-specific placeholders are no longer exposed.
 def clean_placeholders(s):
     s = s.replace(f"import {NEW_PACKAGE}.game.VaroGame;\n", "")
-    s = s.replace(f"import {NEW_PACKAGE}.network.ServerStatus;\n", "")
     s = re.sub(r'            case "day" -> game instanceof VaroGame[\s\S]*?: "0";\n', "", s)
     s = re.sub(r'            case "time_left" -> game instanceof VaroGame[\s\S]*?: "";\n', "", s)
     s = s.replace('            case "opens" -> opens(ServerStatus.of(game));\n', "")
