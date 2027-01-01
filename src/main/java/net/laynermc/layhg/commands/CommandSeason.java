@@ -8,7 +8,6 @@ import net.laynermc.layhg.stats.Seasons;
 import net.laynermc.layhg.stats.Stat;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
@@ -24,7 +23,7 @@ import static net.laynermc.layhg.commands.CommandLayHG.ROOT;
 import static net.laynermc.layhg.lib.lang.I.i18n;
 
 /**
- * Seasons of the statistics (/sg season, /sg season end), see {@link Seasons}, and the cosmetics (/sg cosmetics)
+ * Seasons of the statistics (/sg season, /sg season end), see {@link Seasons}
  *
  * @author Christian34
  */
@@ -90,12 +89,6 @@ public class CommandSeason {
             return;
         }
         plugin().getSeasons().end(sender);
-    }
-
-    @Command(ROOT + " cosmetics")
-    @CommandDescription("command_cosmetics")
-    public void cosmeticsCmd(Player player) {
-        plugin().getCosmetics().openMenu(player);
     }
 
 }
