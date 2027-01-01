@@ -407,7 +407,7 @@ if restrictions_test.exists():
                         '        config().set("modules.restrictions.games", List.of("survival-games"));\n'
                         '        game = (SurvivalGame) createGame("arena1", GameType.SURVIVAL_GAMES, 3);')
     test = test.replace("varo1", "arena1")
-    test = test.replace('        // Survival Games isn\\'t in modules.restrictions.games\n',
+    test = test.replace("        // Survival Games isn't in modules.restrictions.games\n", "        config().set(\"modules.restrictions.games\", List.of());\n")
                         '        config().set("modules.restrictions.games", List.of());\n')
     test = test.replace('SurvivalGame sg = (SurvivalGame) createGame("arena1", GameType.SURVIVAL_GAMES, 4);',
                         'SurvivalGame sg = (SurvivalGame) createGame("arena2", GameType.SURVIVAL_GAMES, 4);')
