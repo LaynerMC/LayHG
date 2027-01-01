@@ -3,7 +3,6 @@ package com.christian34.survivalgames;
 import com.christian34.survivalgames.files.ConfigFile;
 import com.christian34.survivalgames.game.Game;
 import com.christian34.survivalgames.game.GameState;
-import com.christian34.survivalgames.game.VaroGame;
 import com.christian34.survivalgames.files.PluginFile;
 import io.sentry.Attachment;
 import io.sentry.Hint;
@@ -55,13 +54,13 @@ import java.util.regex.Pattern;
  * of config.yml that differ from the defaults are attached (secrets, addresses and player names removed), so the error
  * can be reproduced. Lag reports come from the {@link LagWatchdog}, the statistics of bStats from {@link UsageStats}.
  *
- * @author Christian34
+ * @author LaynerMC
  */
 public class Telemetry {
     /**
      * the Sentry project (region US, Sentry is certified under the EU-U.S. Data Privacy Framework), empty: no error reports
      */
-    static final String SENTRY_DSN = "https://94c990dbad599fc5faab85f2c906f94e@o393387.ingest.us.sentry.io/4512493446103040";
+    static final String SENTRY_DSN = "";
     /**
      * at most this many error reports per server start (a broken loop mustn't send thousands)
      */
@@ -154,7 +153,7 @@ public class Telemetry {
         if (UpdateChecker.isOffline() || SENTRY_DSN.isBlank() || !config().getBoolean("sentry.enabled")) return;
         Sentry.init(options -> {
             options.setDsn(SENTRY_DSN);
-            options.setRelease("survivalgames@" + plugin.getPluginMeta().getVersion());
+            options.setRelease("layhg@" + plugin.getPluginMeta().getVersion());
             options.setEnvironment("production");
             // no data about the server or its players (personal data is off by default: nothing of DataCollection
             // is enabled here)
@@ -343,7 +342,6 @@ public class Telemetry {
         put(context, "phase", () -> phase(game));
         put(context, "countdown", game::getCountdown);
         put(context, "running_seconds", game::getRunningSeconds);
-        if (game instanceof VaroGame varo) put(context, "varo_day", varo::getDay);
         put(context, "participants", () -> game.getParticipants().size());
         put(context, "alive", () -> game.getAlive().size());
         put(context, "players", () -> game.getPlayers().size());

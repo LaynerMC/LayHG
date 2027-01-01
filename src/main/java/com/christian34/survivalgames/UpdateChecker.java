@@ -37,11 +37,11 @@ import java.util.regex.Pattern;
  * admins when they join - every time, so the update isn't forgotten. The longer the server stays on an old version,
  * the louder it gets (see {@link Update#isOutdated()}).
  *
- * @author Christian34
+ * @author LaynerMC
  */
 public class UpdateChecker implements Listener {
-    static final URI RELEASES_URI = URI.create("https://api.github.com/repos/itsthechris07/SurvivalGames/releases?per_page=30");
-    static final String RELEASES_PAGE = "https://github.com/itsthechris07/SurvivalGames/releases";
+    static final URI RELEASES_URI = URI.create("https://api.github.com/repos/LaynerMC/LayHG/releases?per_page=30");
+    static final String RELEASES_PAGE = "https://github.com/LaynerMC/LayHG/releases";
     /**
      * this many releases behind or this long since the first newer release: the update is overdue
      */
@@ -89,11 +89,11 @@ public class UpdateChecker implements Listener {
         HttpRequest request = HttpRequest.newBuilder(releasesUri)
                 .timeout(Duration.ofSeconds(10))
                 .header("Accept", "application/vnd.github+json")
-                .header("User-Agent", "SurvivalGames/" + currentVersion)
+                .header("User-Agent", "LayHG/" + currentVersion)
                 .GET().build();
         return Http.CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString()).handle((response, error) -> {
             if (error != null || response.statusCode() != 200) {
-                Debug.warn("Couldn't check for updates of SurvivalGames: "
+                Debug.warn("Couldn't check for updates of LayHG: "
                         + (error != null ? error.getMessage() : "HTTP " + response.statusCode()));
                 return update;
             }
@@ -247,7 +247,7 @@ public class UpdateChecker implements Listener {
         }
 
         String consoleText(String currentVersion) {
-            String text = "A new version of SurvivalGames is available: " + currentVersion + " -> " + version
+            String text = "A new version of LayHG is available: " + currentVersion + " -> " + version
                     + " (" + behind + (behind == 1 ? " release" : " releases") + " behind";
             if (firstPublished != null) text += ", the first one came out " + daysSinceFirst() + " days ago";
             return text + "). Download: " + url;

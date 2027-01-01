@@ -5,7 +5,6 @@ import com.christian34.survivalgames.files.ConfigFile;
 import com.christian34.survivalgames.game.Game;
 import com.christian34.survivalgames.game.GameState;
 import com.christian34.survivalgames.game.GameType;
-import com.christian34.survivalgames.game.VaroGame;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.AdvancedPie;
 import org.bstats.charts.DrilldownPie;
@@ -28,13 +27,13 @@ import java.util.concurrent.atomic.AtomicInteger;
  * players, the server and Java version, a few settings of the plugin and how often its features are used. No names
  * (players, arenas, kits, teams) are sent.
  *
- * @author Christian34
+ * @author LaynerMC
  */
 public class UsageStats {
     /**
      * the plugin on bstats.org, 0: nothing is sent
      */
-    static final int BSTATS_ID = 34655;
+    static final int BSTATS_ID = 0;
     /**
      * the optional plugins (softdepend in plugin.yml)
      */
@@ -137,17 +136,8 @@ public class UsageStats {
         metrics.addCustomChart(new DrilldownPie("modules", this::modules));
         metrics.addCustomChart(new AdvancedPie("integrations", UsageStats::integrations));
         metrics.addCustomChart(new AdvancedPie("lobby_elements", this::lobbyElements));
-        metrics.addCustomChart(new SimplePie("varo_play_time", () ->
-                hasArena(GameType.VARO) ? Integer.toString(config().getInt("varo.play-time")) : null));
-        metrics.addCustomChart(new AdvancedPie("varo_rules", this::varoRules));
-        metrics.addCustomChart(new AdvancedPie("uhc_scenarios", this::uhcScenarios));
         // what is going on right now
         metrics.addCustomChart(new SingleLineChart("players_survival_games", () -> players(GameType.SURVIVAL_GAMES)));
-        metrics.addCustomChart(new SingleLineChart("players_varo", () -> players(GameType.VARO)));
-        metrics.addCustomChart(new SingleLineChart("players_uhc", () -> players(GameType.UHC)));
-        metrics.addCustomChart(new SingleLineChart("players_duels", () -> players(GameType.DUELS)));
-        metrics.addCustomChart(new SingleLineChart("varo_running", () -> varoDays().values().stream().mapToInt(i -> i).sum()));
-        metrics.addCustomChart(new AdvancedPie("varo_days", this::varoDays));
         // what happened since the last submission
         metrics.addCustomChart(new SingleLineChart("games_played", () -> games.getAndSet(0)));
         // what happened since the server started
@@ -155,8 +145,6 @@ public class UsageStats {
         metrics.addCustomChart(new AdvancedPie("players_per_game", () -> counts(gameSizes)));
         metrics.addCustomChart(new AdvancedPie("survival_games_duration", () -> counts(durations)));
         metrics.addCustomChart(new AdvancedPie("survival_games_endings", () -> counts(endings)));
-        metrics.addCustomChart(new AdvancedPie("varo_length", () -> counts(varoLengths)));
-        metrics.addCustomChart(new AdvancedPie("uhc_duration", () -> counts(uhcDurations)));
         metrics.addCustomChart(new AdvancedPie("feature_usage", () -> counts(features)));
         metrics.addCustomChart(new AdvancedPie("join_methods", () -> counts(joins)));
     }
@@ -170,13 +158,9 @@ public class UsageStats {
         games.incrementAndGet();
         count(gameTypes, game.getType().getKey());
         count(gameSizes, playerBucket(game.getParticipants().size()));
-        if (game.getType() == GameType.UHC) {
-            count(uhcDurations, minuteBucket(game.getRunningSeconds() / 60));
-        } else if (game.getType() == GameType.SURVIVAL_GAMES) {
+        if (game.getType() == GameType.SURVIVAL_GAMES) {
             count(durations, minuteBucket(game.getRunningSeconds() / 60));
             count(endings, draw ? "draw" : game.isFinalPhase() ? "in the deathmatch" : "before the deathmatch");
-        } else if (game instanceof VaroGame varo) {
-            count(varoLengths, dayBucket(varo.getDay()));
         }
     }
 
@@ -320,15 +304,6 @@ public class UsageStats {
     /**
      * @return the running Varos by the day they are on
      */
-    Map<String, Integer> varoDays() {
-        Map<String, Integer> values = new HashMap<>();
-        for (Game game : plugin.getGameManager().getGames()) {
-            if (game instanceof VaroGame varo && game.getState() == GameState.RUNNING) {
-                values.merge(dayBucket(varo.getDay()), 1, Integer::sum);
-            }
-        }
-        return values;
-    }
 
     private static void put(Map<String, Integer> values, String key, int amount) {
         if (amount > 0) values.put(key, amount);
