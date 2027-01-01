@@ -235,7 +235,7 @@ class CommandArenaTest extends PluginTestBase {
         assertNotNull(plugin.getGameManager().getGame(arena("a1")));
         assertTrue(arena("a1").hasAutoGame());
 
-        execute(admin, "sg arena a1 type varo");
+        execute(admin, "sg arena a1 type survival-games");
         assertContains(messages(admin), "has a game or is being edited");
         assertEquals(GameType.SURVIVAL_GAMES, arena("a1").getType());
         execute(admin, "sg arena a1 delete --confirm");

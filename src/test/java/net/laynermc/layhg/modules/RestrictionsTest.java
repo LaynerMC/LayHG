@@ -52,11 +52,11 @@ class RestrictionsTest extends PluginTestBase {
         game = (SurvivalGame) createGame("arena1", GameType.SURVIVAL_GAMES, 3);
         admin = addAdmin("Admin");
         steve = addPlayer("Steve");
-        execute(admin, "sg join varo1");
-        execute(steve, "sg join varo1");
+        execute(admin, "sg join arena1");
+        execute(steve, "sg join arena1");
         execute(admin, "sg team create Wolves");
         execute(steve, "sg team create Bears");
-        execute(admin, "sg game varo1 start");
+        execute(admin, "sg game arena1 start");
         seconds(3);
         assertEquals(GameState.RUNNING, game.getState());
         messages(steve);

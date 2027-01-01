@@ -69,13 +69,13 @@ class LeaderboardsTest extends PluginTestBase {
 
     @Test
     void hologramsAreSavedAndRemoved() {
-        execute(admin, "sg leaderboard create rating varo");
+        execute(admin, "sg leaderboard create rating survival-games");
         assertContains(messages(admin), "The leaderboard of Rating (Varo) has been created.");
         seconds(1);
         YamlConfiguration saved = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), "leaderboards.yml"));
         String id = leaderboards().getHolograms().getFirst().id();
         assertEquals("rating", saved.getString("holograms." + id + ".stat"));
-        assertEquals("varo", saved.getString("holograms." + id + ".type"));
+        assertEquals("survival-games", saved.getString("holograms." + id + ".type"));
         assertEquals("world", saved.getString("holograms." + id + ".world"));
         assertEquals(71, saved.getDouble("holograms." + id + ".y"), "above the head");
         // MockBukkit can't spawn text displays: the chunk isn't loaded, so the hologram is spawned later
@@ -173,11 +173,11 @@ class LeaderboardsTest extends PluginTestBase {
     @Test
     void signsAreSavedAndRemovedWhileSneaking() {
         Block block = signBlock();
-        write(admin, block, "[sgtop]", "deaths", "3", "varo");
+        write(admin, block, "[sgtop]", "deaths", "3", "survival-games");
         YamlConfiguration saved = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), "leaderboards.yml"));
         var entry = saved.getMapList("signs").getFirst();
         assertEquals("deaths", entry.get("stat"));
-        assertEquals("varo", entry.get("type"));
+        assertEquals("survival-games", entry.get("type"));
         assertEquals(3, entry.get("rank"));
 
         BlockBreakEvent event = new BlockBreakEvent(block, steve);

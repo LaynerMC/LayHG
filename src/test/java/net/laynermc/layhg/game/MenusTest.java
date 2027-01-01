@@ -30,7 +30,6 @@ class MenusTest extends PluginTestBase {
         config().set("survival-games.lobby-countdown", 1);
         config().set("survival-games.start-countdown", 1);
         config().set("survival-games.grace-period", 0);
-        config().set("varo.start-countdown", 1);
         config().set("survival-games.map-voting.enabled", false);
         plugin.setBedrockForms(forms);
         admin = addAdmin("Admin");
@@ -71,7 +70,7 @@ class MenusTest extends PluginTestBase {
         assertNotContains(help, "No results");
         execute(admin, "sg help sg arena");
         assertContains(messages(admin), "/sg arena");
-        execute(admin, "sg help varo team");
+        execute(admin, "sg help team");
         assertNotContains(messages(admin), "No results");
     }
 
@@ -173,7 +172,7 @@ class MenusTest extends PluginTestBase {
     void newArenasGetAFreeValidName() {
         assertEquals("castle", AdminMenus.freeName("castle", name -> false));
         assertEquals("my_world_1", AdminMenus.freeName("my world-1", name -> false));
-        assertEquals("uhc_3", AdminMenus.freeName("uhc", name -> name.equals("uhc") || name.equals("uhc_2")));
+        assertEquals("arena_3", AdminMenus.freeName("uhc", name -> name.equals("uhc") || name.equals("uhc_2")));
         assertEquals(28, AdminMenus.freeName("a".repeat(40), name -> false).length());
     }
 

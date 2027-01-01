@@ -32,7 +32,7 @@ class LanguageTest extends PluginTestBase {
     private static final Pattern ARGUMENT = Pattern.compile("\\{\\d+}");
     private static final Pattern COMMAND_TAG = Pattern.compile("<(run|suggest):[^>]*>");
     private static final Pattern CLICKABLE = Pattern.compile("<(run|suggest):[^>]*>.*?</\\1>");
-    private static final Pattern COMMAND = Pattern.compile("/(sg|survivalgames|varo)\\b");
+    private static final Pattern COMMAND = Pattern.compile("/(sg|survivalgames)\\b");
     // texts that can't be clicked: item lore
     private static final Set<String> NOT_CLICKABLE = Set.of("gui_team_create_lore");
 

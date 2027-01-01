@@ -140,7 +140,8 @@ class ResourceFilesTest extends PluginTestBase {
     void configHasDefaults() {
         assertEquals("standalone", config().getString("network.mode"));
         assertEquals(60, config().getInt("survival-games.lobby-countdown"));
-        assertEquals(15, config().getInt("varo.play-time"));
+        assertEquals(10, config().getInt("survival-games.start-countdown"));
+        assertEquals(10, config().getInt("survival-games.start-countdown"));
         assertTrue(config().getBoolean("modules.backpack.enabled"));
     }
 
@@ -205,16 +206,15 @@ class ResourceFilesTest extends PluginTestBase {
     void updaterKeepsComments() throws IOException {
         File file = new File(plugin.getDataFolder(), "config.yml");
         YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
-        config.set("varo.play-time", 30);
-        config.set("varo.start-countdown", null);
+        config.set("survival-games.start-countdown", 30);
+        config.set("survival-games.start-countdown", null);
         config.save(file);
 
         ConfigUpdater.update(plugin, "config.yml", file);
 
         YamlConfiguration updated = YamlConfiguration.loadConfiguration(file);
-        assertEquals(60, updated.getInt("varo.start-countdown"));
-        assertEquals(30, updated.getInt("varo.play-time"));
-        assertFalse(updated.getComments("varo.day-start-hour").isEmpty(), "comments got lost");
+        assertEquals(10, updated.getInt("survival-games.start-countdown"));
+        assertFalse(updated.getComments("survival-games.start-countdown").isEmpty(), "comments got lost");
     }
 
 

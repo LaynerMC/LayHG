@@ -93,8 +93,9 @@ class StatsTest extends PluginTestBase {
         assertContains(messages, "#1 Steve - 1");
         assertNotContains(messages, "Alex");
 
-        execute(alex, "sg top deaths varo");
-        assertContains(messages(alex), "Nobody has any Deaths yet.");
+        execute(alex, "sg top deaths survival-games");
+        assertContains(messages(alex), "Top Deaths (Survival Games)");
+        assertContains(messages(alex), "#1 Alex - 1");
         execute(alex, "sg top points");
         assertContains(messages(alex), "Unknown statistic points");
     }
@@ -105,7 +106,7 @@ class StatsTest extends PluginTestBase {
         SgExpansion expansion = new SgExpansion(plugin);
         assertEquals("1", expansion.onRequest(steve, "stats_wins"));
         assertEquals("1", expansion.onRequest(steve, "stats_survival-games_kills"));
-        assertEquals("0", expansion.onRequest(steve, "stats_varo_wins"));
+        assertEquals("1", expansion.onRequest(steve, "stats_survival-games_wins"));
         assertEquals("1.00", expansion.onRequest(steve, "stats_kdr"));
         assertNull(expansion.onRequest(steve, "stats_points"));
 
