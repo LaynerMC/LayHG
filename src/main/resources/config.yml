@@ -446,7 +446,7 @@ scenario-voting:
   title: "&8Scenario Voting"
   vote-lore: "&7Votes: &f{votes}"
   voted: "&aVoted for {scenario}."
-  options: [normal, kits, no-grace, nowhere-to-hide, sudden-border, no-refill]
+  options: [ normal, kits, no-grace, nowhere-to-hide, sudden-border, no-refill ]
   items:
     normal: { material: GRASS_BLOCK, name: "&aClassic" }
     kits: { material: CHEST, name: "&eKits" }
