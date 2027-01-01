@@ -227,10 +227,10 @@ tasks {
             return@shadowJar
         }
         relocate("org.incendo.cloud", "net.laynermc.layhg.libs.cloud")
-        relocate("io.leangen.geantyref", "com.christian34.survivalgames.libs.geantyref")
+        relocate("io.leangen.geantyref", "net.laynermc.layhg.libs.geantyref")
         // bStats refuses to start unless relocated
-        relocate("org.bstats", "com.christian34.survivalgames.libs.bstats")
-        relocate("io.sentry", "com.christian34.survivalgames.libs.sentry")
+        relocate("org.bstats", "net.laynermc.layhg.libs.bstats")
+        relocate("io.sentry", "net.laynermc.layhg.libs.sentry")
     }
 }
 
