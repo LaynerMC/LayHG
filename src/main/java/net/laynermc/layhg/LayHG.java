@@ -18,6 +18,8 @@ import net.laynermc.layhg.integrations.EssentialsSupport;
 import net.laynermc.layhg.integrations.MultiverseSupport;
 import net.laynermc.layhg.integrations.NpcSupport;
 import net.laynermc.layhg.integrations.PartySupport;
+import net.laynermc.layhg.party.PartyCommand;
+import net.laynermc.layhg.party.PartyListener;
 import net.laynermc.layhg.integrations.SgExpansion;
 import net.laynermc.layhg.integrations.SgMiniPlaceholders;
 import net.laynermc.layhg.integrations.TabSupport;
@@ -205,7 +207,7 @@ public class LayHG extends JavaPlugin {
             Debug.warn("Couldn't register the commands of LayHG: " + ex);
         }
         register(new PlayerListener(this), new ProtectionListener(this), new TeleportListener(this),
-                new CommandListener(this),
+                new CommandListener(this), new PartyListener(partySupport.getManager()),
                 new Menu.ChestListener(), buildMode, backpack, new ChestLock(this), gravityGrenade, new ToxicRain(this),
                 new ForceField(this), stats, inventoryView, leaderboards, new Restrictions(this), replays, replays.getRecordingListener());
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
@@ -264,6 +266,7 @@ public class LayHG extends JavaPlugin {
         fileManager.reloadConfig();
         loadTexts();
         stats.reload();
+        if (partySupport != null) partySupport.reload();
     }
 
     private void loadTexts() {
