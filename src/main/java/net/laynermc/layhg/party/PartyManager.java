@@ -4,6 +4,7 @@ import net.laynermc.layhg.LayHG;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import java.util.*;
@@ -44,7 +45,7 @@ public final class PartyManager {
     public void deny(Player target,Player inviter){Map<UUID,Long> pending=invites.get(target.getUniqueId());if(pending==null||pending.remove(inviter.getUniqueId())==null){msg(target,"No pending invitation from that player.");return;}msg(target,"Invitation rejected.");msg(inviter,""+target.getName()+" rejected your invitation.");}
     public void list(Player p){Party party=getParty(p);if(party==null){msg(p,"You are not in a party.");return;}msg(p,"Party ("+party.size()+"/"+maxSize+"):");for(UUID id:party.getMembers()){Player online=Bukkit.getPlayer(id);msg(p,(party.isLeader(id)?"§b✦ §f":"§7• §f")+(online==null?id.toString().substring(0,8):online.getName()));}}
     public void toggleChat(Player p){if(getParty(p)==null){msg(p,"You are not in a party.");return;}if(!chatOn.add(p.getUniqueId()))chatOn.remove(p.getUniqueId());msg(p,"Party chat "+(chatOn.contains(p.getUniqueId())?"§aON":"§cOFF"));}
-    public boolean sendChat(Player sender,String message){Party party=getParty(sender);if(party==null||!chatOn.contains(sender.getUniqueId()))return false;Component line=Component.text("§8[§bParty§8] §f"+sender.getName()+"§8: §7"+message);for(Player member:party.onlineMembers())member.sendMessage(line);return true;}
+    public boolean sendChat(Player sender,String message){Party party=getParty(sender);if(party==null||!chatOn.contains(sender.getUniqueId()))return false;Component line=LegacyComponentSerializer.legacySection().deserialize("§8[§bParty§8] §f"+sender.getName()+"§8: §7"+message);for(Player member:party.onlineMembers())member.sendMessage(line);return true;}
     public void promote(Player leader,Player target){Party party=getParty(leader);if(party==null||!party.isLeader(leader.getUniqueId())){msg(leader,"Only the party leader can do that.");return;}if(!party.promote(target.getUniqueId())){msg(leader,"That player is not a member of your party.");return;}broadcast(party,target.getName()+" is now the party leader.");}
     public void kick(Player leader,Player target){Party party=getParty(leader);if(party==null||!party.isLeader(leader.getUniqueId())){msg(leader,"Only the party leader can do that.");return;}if(target.equals(leader)||!party.removeMember(target.getUniqueId())){msg(leader,"That player is not a party member.");return;}parties.remove(target.getUniqueId());chatOn.remove(target.getUniqueId());msg(target,"You were removed from the party.");broadcast(party,target.getName()+" was kicked.");if(party.size()==1)removeParty(party,"Your party was disbanded.");}
     public void leave(Player p){Party party=getParty(p);if(party==null){msg(p,"You are not in a party.");return;}if(party.isLeader(p.getUniqueId())){removeParty(party,"The party was disbanded.");return;}party.removeMember(p.getUniqueId());parties.remove(p.getUniqueId());chatOn.remove(p.getUniqueId());broadcast(party,p.getName()+" left the party.");if(party.size()==1)removeParty(party,"Your party was disbanded.");}
