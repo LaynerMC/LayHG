@@ -152,7 +152,10 @@ public class Kits extends GameModule {
     @Override
     public boolean isUsed(@Nullable Game game) {
         return game instanceof net.laynermc.layhg.game.SurvivalGame survival
-                && "kits".equalsIgnoreCase(survival.getQuell()) && !kits.isEmpty() && isEnabled(game);
+                && !kits.isEmpty() && isEnabled(game)
+                && ("kits".equalsIgnoreCase(survival.getQuell())
+                || (game.getState() == GameState.LOBBY || game.getState() == GameState.STARTING)
+                && survival.scenarioVotingEnabled() && survival.scenarioOptions().contains("kits"));
     }
 
     /**
@@ -187,7 +190,8 @@ public class Kits extends GameModule {
      * the game begins: every player alive in it gets his kit
      */
     public void give(Game game) {
-        if (!isUsed(game)) return;
+        if (!isUsed(game) || !(game instanceof net.laynermc.layhg.game.SurvivalGame survival)
+                || !"kits".equalsIgnoreCase(survival.getQuell())) return;
         for (GamePlayer member : game.getPlayers()) {
             Player player = member.getPlayer();
             Participant participant = game.getParticipant(player.getUniqueId());
