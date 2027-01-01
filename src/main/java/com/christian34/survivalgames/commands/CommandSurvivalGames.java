@@ -11,10 +11,8 @@ import com.christian34.survivalgames.game.GameTeam;
 import com.christian34.survivalgames.game.GameType;
 import com.christian34.survivalgames.game.Menus;
 import com.christian34.survivalgames.game.Participant;
-import com.christian34.survivalgames.game.PlayHours;
 import com.christian34.survivalgames.game.RoundGame;
 import com.christian34.survivalgames.game.SurvivalGame;
-import com.christian34.survivalgames.game.VaroGame;
 import com.christian34.survivalgames.lib.Tasks;
 import com.christian34.survivalgames.lib.lang.I;
 import com.christian34.survivalgames.lib.lang.LangText;
@@ -52,10 +50,10 @@ import static com.christian34.survivalgames.lib.lang.I.i18n;
  * The general commands of /sg: joining, watching and leaving games, the list of games, info, play time, ping, last
  * seen, statistics, strikes and the admin commands start, build, reload and debug.
  *
- * @author Christian34
+ * @author LaynerMC
  */
 public class CommandSurvivalGames {
-    static final String ROOT = "sg|survivalgames|varo";
+    static final String ROOT = "sg|survivalgames";
     static final String ADMIN = SurvivalGames.ADMIN_PERMISSION;
     private static final Component DEBUG_HEADER = Component.text("---------------- ", NamedTextColor.DARK_GRAY)
             .append(Component.text("SurvivalGames", NamedTextColor.AQUA))
@@ -186,10 +184,6 @@ public class CommandSurvivalGames {
         GamePlayer gamePlayer = plugin().getUser(player);
         Game game = gamePlayer.getGame();
         if (game != null) {
-            if (game instanceof VaroGame varo && !gamePlayer.isSpectator() && varo.isInCombat(player)) {
-                player.sendMessage(I.prefixed(player, LangText.LEAVE_IN_COMBAT));
-                return;
-            }
             game.leave(gamePlayer, Game.LeaveReason.COMMAND);
             return;
         }
@@ -260,39 +254,10 @@ public class CommandSurvivalGames {
             sender.sendMessage(i18n(teams ? LangText.INFO_RUNNING_TEAMS : LangText.INFO_RUNNING, game.getAlive().size(),
                     game.getParticipants().size(), game.getAliveTeams().size(), game.getTeams().getTeams().size()));
         }
-        if (game instanceof VaroGame varo) {
-            if (varo.getState() == GameState.RUNNING) sender.sendMessage(i18n(LangText.INFO_DAY, varo.getDay()));
-            sender.sendMessage(i18n(LangText.INFO_RULES_VARO, Game.formatTime(varo.getPlayTime()),
-                    game.getArena().getTeamSize()));
-        } else {
-            sender.sendMessage(i18n(LangText.INFO_RULES_SG, game.getArena().getTeamSize(),
-                    Game.formatDuration(game.settings().getInt("grace-period"))));
-        }
-        if (sender instanceof Player player && game instanceof VaroGame && game.getParticipant(player.getUniqueId()) != null
-                && game.getState() == GameState.RUNNING) {
-            timeCmd(player);
-        }
+        sender.sendMessage(i18n(LangText.INFO_RULES_SG, game.getArena().getTeamSize(),
+                Game.formatDuration(game.settings().getInt("grace-period"))));
     }
-
-    @Command(ROOT + " time")
-    @CommandDescription("command_time")
-    public void timeCmd(Player player) {
-        // the Varo the player is in or takes part in
-        VaroGame varo = plugin().getGameManager().findGame(player.getUniqueId()) instanceof VaroGame v ? v : null;
-        Participant participant = varo == null ? null : varo.getParticipant(player.getUniqueId());
-        if (participant == null || varo.getState() != GameState.RUNNING) {
-            player.sendMessage(I.prefixed(player, LangText.NOT_PLAYING));
-            return;
-        }
-        player.sendMessage(I.prefixed(player, LangText.TIME_LEFT, Game.formatTime(varo.getRemaining(participant)),
-                participant.getKills()));
-        PlayHours hours = varo.getPlayHours();
-        if (hours.isRestricted()) {
-            player.sendMessage(I.prefixed(player, LangText.VARO_PLAY_HOURS, String.join(", ", hours.getEntries())));
-        }
-    }
-
-    @Command(ROOT + " ping [player]")
+@Command(ROOT + " ping [player]")
     @CommandDescription("command_ping")
     public void pingCmd(CommandSender sender, @Argument("player") @Nullable Player target) {
         Player player = target != null ? target : sender instanceof Player self ? self : null;
@@ -499,37 +464,7 @@ public class CommandSurvivalGames {
             Menus.openSponsorItems(player, game, target);
         }
     }
-
-    @Command(ROOT + " strikes")
-    @CommandDescription("command_strikes")
-    public void strikesCmd(Player player) {
-        Game game = plugin().getGameManager().findGame(player.getUniqueId());
-        Participant participant = game instanceof VaroGame ? game.getParticipant(player.getUniqueId()) : null;
-        if (participant == null) {
-            player.sendMessage(I.prefixed(player, LangText.NOT_PLAYING));
-            return;
-        }
-        showStrikes(player, participant);
-    }
-
-    /**
-     * the strikes of the participant with reason, admin and date
-     */
-    static void showStrikes(CommandSender sender, Participant participant) {
-        List<Participant.Strike> strikes = participant.getStrikes();
-        if (strikes.isEmpty()) {
-            sender.sendMessage(I.prefixed(sender, LangText.STRIKES_NONE, participant.getName()));
-            return;
-        }
-        sender.sendMessage(i18n(LangText.STRIKES_TITLE, participant.getName(), strikes.size()));
-        for (int i = 0; i < strikes.size(); i++) {
-            Participant.Strike strike = strikes.get(i);
-            sender.sendMessage(i18n(LangText.STRIKES_ENTRY, i + 1, strike.reason(), strike.by(),
-                    formatDate(strike.time())));
-        }
-    }
-
-    // ---------------------------------------------------------------- admins
+// ---------------------------------------------------------------- admins
 
     @Command(ROOT + " start")
     @CommandDescription("command_start")
@@ -576,7 +511,6 @@ public class CommandSurvivalGames {
                     + game.getGameWorld().getWorldName() + ", players " + game.getPlayers().size() + ", spectators "
                     + game.getSpectators().size() + ", participants " + game.getParticipants().size()
                     + (game.getCountdown() >= 0 ? ", countdown " + game.getCountdown() : "");
-            if (game instanceof VaroGame varo) state += ", day " + varo.getDay() + " (" + varo.today() + ")";
             if (game instanceof RoundGame round && round.getState() == GameState.RUNNING) {
                 state += ", " + Game.formatTime(round.getRunningSeconds()) + (round.isFinalPhase() ? ", deathmatch" : "");
             }
@@ -588,7 +522,7 @@ public class CommandSurvivalGames {
                     String info = participant == null ? "-" : (participant.isAlive() ? "alive" : "out")
                             + ", kills " + participant.getKills() + ", spawn " + (participant.getSpawn() + 1)
                             + (participant.isStarted() ? "" : " (not started)")
-                            + (game instanceof VaroGame varo ? ", left today " + Game.formatTime(varo.getRemaining(participant)) : "");
+                           ;
                     sender.sendMessage(debugLine("    " + game.getName(member), info));
                 }
             }
