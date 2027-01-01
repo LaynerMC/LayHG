@@ -335,6 +335,18 @@ Path("NOTICE").write_text(
     encoding="utf-8"
 )
 
+# Update telemetry tests to assert only the remaining Survival Games mode.
+telemetry_test = Path("src/test/java/net/laynermc/layhg/TelemetryTest.java")
+if telemetry_test.exists():
+    test = read(telemetry_test)
+    test = test.replace('        createArena("varo1", GameType.VARO, 4);\\n', "")
+    test = test.replace('assertEquals(Map.of("survival-games", 2, "varo", 1), plugin.getUsageStats().arenaTypes());',
+                        'assertEquals(Map.of("survival-games", 2), plugin.getUsageStats().arenaTypes());')
+    test = replace_between(test, "    @Test\\n    void theSetupOfTheServerIsDescribed()",
+                           "\\n    @Test", "", "legacy telemetry setup test")
+    test = test.replace("net.laynermc.layhg.game.VaroGame", "com.example.OtherPlugin")
+    write(telemetry_test, test)
+
 # Verify the removed implementations are no longer present or referenced.
 for path in (Path("src/main/java"), Path("src/test/java")):
     for file in path.rglob("*.java"):
