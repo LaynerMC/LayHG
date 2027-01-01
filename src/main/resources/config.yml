@@ -81,6 +81,7 @@ parties:
   max-size: 4
   invite-expire-seconds: 60
   join-together: true
+  same-team: true
 
 teams:
   # players can create teams with /sg team create (otherwise only admins with /sg game <arena> team create)
