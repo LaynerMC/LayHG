@@ -34,6 +34,9 @@ public final class PartyManager {
     public void invite(Player from,Player to){
         if(from.equals(to)){msg(from,"You cannot invite yourself.");return;}
         Party party=ensure(from);
+        if(!party.isLeader(from.getUniqueId())){msg(from,"Only the party leader can invite players.");return;}
+        Long cooldown=rejectCooldowns.getOrDefault(to.getUniqueId(),Map.of()).get(from.getUniqueId());
+        if(cooldown!=null&&cooldown>System.currentTimeMillis()){msg(from,to.getName()+" recently rejected your invite. Wait "+((cooldown-System.currentTimeMillis())/1000)+"s.");return;}
         if(getParty(to)!=null){msg(from,"That player is already in a party.");return;}
         if(party.size()>=maxSize){msg(from,"Your party is full ("+maxSize+").");return;}
         invites.computeIfAbsent(to.getUniqueId(),k->new HashMap<>()).put(from.getUniqueId(),System.currentTimeMillis()+inviteSeconds*1000L);
@@ -46,7 +49,7 @@ public final class PartyManager {
         Party party=getParty(inviter);if(party==null||getParty(target)!=null||party.size()>=maxSize){msg(target,"You cannot join that party.");return;}
         pending.remove(inviter.getUniqueId());party.addMember(target.getUniqueId());parties.put(target.getUniqueId(),party);broadcast(party,target.getName()+" joined the party.");
     }
-    public void deny(Player target,Player inviter){Map<UUID,Long> pending=invites.get(target.getUniqueId());if(pending==null||pending.remove(inviter.getUniqueId())==null){msg(target,"No pending invitation from that player.");return;}msg(target,"Invitation rejected.");msg(inviter,""+target.getName()+" rejected your invitation.");}
+    public void deny(Player target,Player inviter){Map<UUID,Long> pending=invites.get(target.getUniqueId());if(pending==null||pending.remove(inviter.getUniqueId())==null){msg(target,"No pending invitation from that player.");return;}rejectCooldowns.computeIfAbsent(target.getUniqueId(),k->new HashMap<>()).put(inviter.getUniqueId(),System.currentTimeMillis()+rejectCooldownSeconds*1000L);msg(target,"Invitation rejected.");msg(inviter,target.getName()+" rejected your invitation.");}
     public void list(Player p){Party party=getParty(p);if(party==null){msg(p,"You are not in a party.");return;}msg(p,"Party ("+party.size()+"/"+maxSize+"):");for(UUID id:party.getMembers()){Player online=Bukkit.getPlayer(id);msg(p,(party.isLeader(id)?"§b✦ §f":"§7• §f")+(online==null?id.toString().substring(0,8):online.getName()));}}
     public void toggleChat(Player p){if(getParty(p)==null){msg(p,"You are not in a party.");return;}if(!chatOn.add(p.getUniqueId()))chatOn.remove(p.getUniqueId());msg(p,"Party chat "+(chatOn.contains(p.getUniqueId())?"§aON":"§cOFF"));}
     public boolean sendChat(Player sender,String message){Party party=getParty(sender);if(party==null||!chatOn.contains(sender.getUniqueId()))return false;Component line=LegacyComponentSerializer.legacySection().deserialize("§8[§bParty§8] §f"+sender.getName()+"§8: §7"+message);for(Player member:party.onlineMembers())member.sendMessage(line);return true;}
@@ -56,9 +59,4 @@ public final class PartyManager {
     public void disband(Player p){Party party=getParty(p);if(party==null){msg(p,"You are not in a party.");return;}if(!party.isLeader(p.getUniqueId())){msg(p,"Only the party leader can disband it.");return;}removeParty(party,"The party was disbanded.");}
     public void onQuit(Player p){chatOn.remove(p.getUniqueId());}
     public void onJoin(Player p){Party party=getParty(p);if(party!=null)broadcast(party,p.getName()+" reconnected.");}
-    public void onLeaderJoined(Player leader, net.laynermc.layhg.game.Game game){
-        Party party=getParty(leader);if(party==null||!party.isLeader(leader.getUniqueId()))return;
-        if(!plugin.getFileManager().getConfigFile().getBoolean("parties.join-together"))return;
-        for(Player member:party.onlineMembers()){if(member.equals(leader))continue;var user=plugin.getUser(member);if(user.getGame()!=null)continue;if(game.getState()!=net.laynermc.layhg.game.GameState.LOBBY||game.getParticipants().size()>=game.getMaxPlayers())break;game.join(user);}
-    }
 }
