@@ -7,7 +7,6 @@ import com.christian34.survivalgames.files.ConfigFile;
 import com.christian34.survivalgames.files.FileJobs;
 import com.christian34.survivalgames.files.FileManager;
 import com.christian34.survivalgames.game.Game;
-import com.christian34.survivalgames.game.Duels;
 import com.christian34.survivalgames.game.GameManager;
 import com.christian34.survivalgames.game.GameType;
 import com.christian34.survivalgames.game.Loot;
@@ -29,7 +28,6 @@ import com.christian34.survivalgames.listeners.CommandListener;
 import com.christian34.survivalgames.listeners.PlayerListener;
 import com.christian34.survivalgames.listeners.ProtectionListener;
 import com.christian34.survivalgames.listeners.TeleportListener;
-import com.christian34.survivalgames.listeners.UhcListener;
 import com.christian34.survivalgames.modules.Backpack;
 import com.christian34.survivalgames.modules.Alliances;
 import com.christian34.survivalgames.modules.ArenaEvents;
@@ -84,7 +82,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * day and the world is kept. A server runs several games next to each other or one game (network: lobby server and
  * game servers).
  *
- * @author Christian34
+ * @author LaynerMC
  */
 public class SurvivalGames extends JavaPlugin {
     /**
@@ -119,14 +117,12 @@ public class SurvivalGames extends JavaPlugin {
     private BuildMode buildMode;
     private Backpack backpack;
     private GravityGrenade gravityGrenade;
-    private UhcListener uhcListener;
     private Sidebar sidebar;
     private StatsManager stats;
     private Tracker tracker;
     private SupplyDrop supplyDrop;
     private InventoryView inventoryView;
     private Kits kits;
-    private Duels duels;
     private Bounty bounty;
     private Betting betting;
     private Alliances alliances;
@@ -178,7 +174,6 @@ public class SurvivalGames extends JavaPlugin {
         this.leaderboards = new Leaderboards(this);
         this.inventoryView = new InventoryView(this);
         this.kits = new Kits(this);
-        this.duels = new Duels(this);
         this.bounty = new Bounty(this);
         this.betting = new Betting(this);
         this.alliances = new Alliances(this);
@@ -199,11 +194,9 @@ public class SurvivalGames extends JavaPlugin {
         this.buildMode = new BuildMode();
         this.backpack = new Backpack(this);
         this.gravityGrenade = new GravityGrenade(this);
-        this.uhcListener = new UhcListener(this);
         this.sidebar = new Sidebar(this);
         this.tracker = new Tracker(this);
         this.supplyDrop = new SupplyDrop(this);
-        // before the games: a Varo that is loaded goes on with its recording
         this.replays = new Replays(this);
         networkManager.ensureGame();
         gameManager.createAutoGames();
@@ -215,13 +208,13 @@ public class SurvivalGames extends JavaPlugin {
         } catch (Exception | LinkageError ex) {
             // cloud reflects into server internals, which may break on server updates (and doesn't work on
             // MockBukkit) - the rest of the plugin keeps working
-            Debug.warn("Couldn't register the commands of SurvivalGames: " + ex);
+            Debug.warn("Couldn't register the commands of LayHG: " + ex);
         }
         register(new PlayerListener(this), new ProtectionListener(this), new TeleportListener(this),
                 new CommandListener(this),
                 new Menu.ChestListener(), buildMode, backpack, new ChestLock(this), gravityGrenade, new ToxicRain(this),
                 new ForceField(this), stats, inventoryView, leaderboards, new Restrictions(this), offlineNpc, replays, replays.getRecordingListener(),
-                uhcListener, cosmetics);
+                cosmetics);
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new SgExpansion(this).register();
         }
@@ -246,7 +239,6 @@ public class SurvivalGames extends JavaPlugin {
     @Override
     public void onDisable() {
         if (gameManager != null) gameManager.stopAll();
-        // the last saves of the Varo games (a few milliseconds), not the copies of big maps
         FileJobs.awaitAll(10_000);
         // after the games: their recordings are saved, the viewers get their things back
         if (replays != null) replays.close();
@@ -256,7 +248,6 @@ public class SurvivalGames extends JavaPlugin {
         if (buildMode != null) buildMode.restoreAll();
         if (backpack != null) backpack.removeRecipe();
         if (gravityGrenade != null) gravityGrenade.removeRecipe();
-        if (uhcListener != null) uhcListener.removeRecipe();
         if (offlineNpc != null) offlineNpc.removeAll();
         // after the games: their last statistics are saved
         if (stats != null) stats.stop();
@@ -473,11 +464,7 @@ public class SurvivalGames extends JavaPlugin {
         return inventoryView;
     }
 
-    public Duels getDuels() {
-        return duels;
-    }
-
-    public Kits getKits() {
+public Kits getKits() {
         return kits;
     }
 
