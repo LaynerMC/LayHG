@@ -60,7 +60,7 @@ tags, with arguments instead of underscores:
 | `<sg_arena>`, `<sg_kills>`, `<sg_time_left>`, ... | the placeholders of the game and the player (of the viewer) |
 | `<sg_games>` | `%sg_games%` |
 | `<sg_game_players:castle>`, `<sg_game_max_players:castle>`, `<sg_game_state:castle>` | `%sg_game_..._castle%` |
-| `<sg_stats:wins>`, `<sg_stats:survival-games:kills>` | `%sg_stats_wins%`, `%sg_stats_varo_kills%` |
+| `<sg_stats:wins>`, `<sg_stats:survival-games:kills>` | `%sg_stats_wins%`, `%sg_stats_survival-games_kills%` |
 | `<sg_top:wins:1:name>`, `<sg_top:wins:1:value>` | `%sg_top_wins_1_name%`, `%sg_top_wins_1_value%` |
 | `<sg_achievements>`, `<sg_achievements_total>` | `%sg_achievements%`, `%sg_achievements_total%` |
 | `<sg_season>` | `%sg_season%` |
