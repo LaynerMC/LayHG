@@ -12,7 +12,7 @@ softdepend: [Vault, PlaceholderAPI, MiniPlaceholders, Parties, Spigot-Party-API-
 
 permissions:
   sg.admin:
-    description: create and set up arenas, start and stop games, manage teams, build mode, reset, revive and reload
+    description: create and set up arenas, start and stop games, manage teams, build mode, revive and reload
     default: op
   sg.start:
     description: the start item in the lobby - starts the game right away (like /sg start)

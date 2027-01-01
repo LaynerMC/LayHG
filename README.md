@@ -11,7 +11,7 @@
 - Player statistics, leaderboards, achievements and seasons
 - Replay recording and playback
 - Optional integrations for economy, placeholders, parties, NPCs, permissions and network servers
-- Configurable messages and menus
+- Configurable English and German messages and menus
 
 ## Requirements
 
@@ -30,4 +30,4 @@ The distributable plugin is generated at `build/libs/LayHG-<version>.jar`.
 
 ## License
 
-LayHG is distributed under Apache License 2.0. See [LICENSE](LICENSE) for the original upstream license terms and attribution.
+LayHG is distributed under Apache License 2.0. See [LICENSE](LICENSE) for the Apache 2.0 terms and [NOTICE](NOTICE) for upstream attribution.

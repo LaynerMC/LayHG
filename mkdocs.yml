@@ -1,7 +1,7 @@
 site_name: LayHG
-site_url: https://itsthechris07.github.io/LayHG/
-repo_url: https://github.com/itsthechris07/LayHG
-repo_name: itsthechris07/LayHG
+site_url: https://laynermc.github.io/LayHG/
+repo_url: https://github.com/LaynerMC/LayHG
+repo_name: LaynerMC/LayHG
 edit_uri: edit/main/docs/
 
 theme:
@@ -55,12 +55,12 @@ plugins:
   - llmstxt:
       full_output: llms-full.txt
       markdown_description: >-
-        several games next to each other on one server (network.mode: standalone) or one game per server behind
+        several Survival Games arenas on one server (network.mode: standalone) or one game per server behind
         that exists is in config.yml and loot.yml (see Configuration) - never invent options, unknown keys are
         ignored without an error. Texts are MiniMessage in messages.yml/messages_<language>.yml.
       sections:
         Overview:
-          - index.md: what the plugin does, the game types, requirements
+          - index.md: what the plugin does, Survival Games features and requirements
           - getting-started.md: install the plugin, set up an arena and start the first game
         Game types:
           - survival-games.md: map voting, kits, loot, grace period, bounties, sponsors, deathmatch, modules
