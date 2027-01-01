@@ -100,6 +100,7 @@ def clean_placeholders(s):
     s = s.replace(f"import {NEW_PACKAGE}.game.VaroGame;\n", "")
     s = re.sub(r'            case "day" -> game instanceof VaroGame[\s\S]*?: "0";\n', "", s)
     s = re.sub(r'            case "time_left" -> game instanceof VaroGame[\s\S]*?: "";\n', "", s)
+    s = s.replace('            case "opens" -> opens(status);\\n', "")
     s = s.replace('            case "opens" -> opens(ServerStatus.of(game));\n', "")
     s = re.sub(r'    /\*\*\n     \* @return when a Varo[\s\S]*?    private static String opens\(ServerStatus status\) \{\n        return status\.opens\(\) == null \? "" : VaroGame\.formatOpening\(status\.opens\(\)\);\n    \}\n', "", s)
     return s
