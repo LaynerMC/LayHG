@@ -289,11 +289,15 @@ if config_path.exists():
             del lines[start:end]
     cleaned = []
     for line in lines:
-        match = re.match(r"^(\s*games:\s*)\[(.*)\](\s*(?:#.*)?)$", line)
+        match = re.match(r"^(\s*([A-Za-z0-9_-]+):\s*)\[(.*)\](\s*(?:#.*)?)$", line)
         if match:
-            values = [value.strip() for value in match.group(2).split(",")
-                      if value.strip() and value.strip().lower() not in {"varo", "uhc", "duels"}]
-            line = match.group(1) + ("[ " + ", ".join(values) + " ]" if values else "[]") + match.group(3)
+            key = match.group(2).lower()
+            removed = {"varo", "uhc", "duels"} | ({"varo-day", "strike"} if key == "events" else set())
+            values = [value.strip() for value in match.group(3).split(",")
+                      if value.strip() and value.strip().lower() not in removed]
+            line = match.group(1) + ("[ " + ", ".join(values) + " ]" if values else "[]") + match.group(4)
+        if re.match(r"^\s*-\s*(?:varo|uhc|duels)\s*$", line, re.I):
+            continue
         if re.match(r"^\s*#.*\b(varo|uhc|duels?)\b", line, re.I):
             continue
         cleaned.append(line)
@@ -321,7 +325,7 @@ if messages_path.exists():
                 "replay_name_varo", "replay_running_varo", "replay_no_backup", "command_time",
                 "command_strikes", "command_game_reset", "command_game_strike", "command_game_unstrike",
                 "command_game_strikes", "command_game_backup", "command_game_backups",
-                "command_game_restore"}
+                "command_game_restore", "kick_outside_hours"}
     cleaned = []
     skip = False
     for line in lines:
@@ -335,6 +339,11 @@ if messages_path.exists():
             continue
         cleaned.append(line)
     write(messages_path, "\n".join(cleaned) + "\n")
+    text = read(messages_path)
+    text = text.replace(" (the map stays in maps/, a saved Varo and its world are deleted)", " (the map stays in maps/)")
+    text = text.replace("sets the game type (survival-games, varo)", "sets the game type (survival-games)")
+    text = text.replace("stops the game (Varo is saved)", "stops the game")
+    write(messages_path, text)
 
 # Branding in text resources; preserve original author attribution in source and NOTICE.
 for base in (Path("src/main/resources"), Path("docs"), Path(".github"), Path(".")):
