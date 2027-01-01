@@ -1,18 +1,18 @@
-name: SurvivalGames
+name: LayHG
 version: ${version}
-author: Christian34
-website: https://itsthechris07.github.io/SurvivalGames/
-description: Survival Games, Varo, UHC and Duels - several games per server or one game per server in a network
-main: com.christian34.survivalgames.SurvivalGames
+author: LaynerMC
+website: https://github.com/LaynerMC/LayHG
+description: Survival Games arenas, rounds, kits, teams, statistics and replays
+main: net.laynermc.layhg.LayHG
 # the oldest supported version (build.gradle.kts: paperApi)
-api-version: "1.21.11"
+api-version: "26.3"
 # commands are registered by cloud (commands/CommandManager)
 
-softdepend: [Vault, PlaceholderAPI, MiniPlaceholders, Parties, Spigot-Party-API-PAF, Citizens, FancyNpcs, floodgate, TAB, Essentials, Multiverse-Core, Multiverse-Inventories, EasyPrefix]
+softdepend: [Vault, PlaceholderAPI, MiniPlaceholders, Citizens, FancyNpcs, floodgate, TAB, Essentials, Multiverse-Core, Multiverse-Inventories, EasyPrefix]
 
 permissions:
   sg.admin:
-    description: create and set up arenas, start and stop games, manage teams, build mode, reset, revive and reload
+    description: create and set up arenas, start and stop games, manage teams, build mode, revive and reload
     default: op
   sg.start:
     description: the start item in the lobby - starts the game right away (like /sg start)

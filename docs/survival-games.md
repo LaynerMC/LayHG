@@ -84,8 +84,7 @@ With an economy plugin ([Vault](integrations.md#economy)) the players put money 
 everybody sees the bounty. **Whoever kills the player gets all of it.** If they die otherwise, win or the round is
 stopped, everybody gets their money back. `/sg bounty` lists all bounties, `/sg bounty <player>` shows one.
 
-No bounties on yourself, on team mates and on players who are out. In a [Varo](varo.md) the bounties are saved with
-the game.
+No bounties on yourself, on team mates and on players who are out.
 
 ## Sponsors
 
@@ -129,8 +128,7 @@ back.
 ## The fallen
 
 With `modules.fallen` (off by default) everybody in the game hears a cannon shot when a player is out, and every
-`minutes` minutes the fallen since the last list are announced (with a title). In a [Varo](varo.md) the list comes
-with every new day.
+`minutes` minutes the fallen since the last list are announced (with a title).
 
 ## Training scores
 

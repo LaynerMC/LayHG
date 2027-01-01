@@ -1,16 +1,16 @@
-# SurvivalGames – notes for AI assistants
+# LayHG – notes for AI assistants
 
-<!-- Written by the SurvivalGames plugin on every start and replaced by updates - don't edit it, your changes would
+<!-- Written by the LayHG plugin on every start and replaced by updates - don't edit it, your changes would
 be lost. Set agent-files: false in config.yml to stop writing it. -->
 
-This folder (`plugins/SurvivalGames/`) belongs to the Minecraft plugin **SurvivalGames** (Paper/Purpur): Survival
+This folder (`plugins/LayHG/`) belongs to the Minecraft plugin **LayHG** (Paper/Purpur): Survival
 Games, Varo, UHC and Duels. If you help the owner of the server to configure it, follow these notes.
 
-Documentation: https://itsthechris07.github.io/SurvivalGames/ (configuration:
-https://itsthechris07.github.io/SurvivalGames/configuration/, commands and permissions:
-https://itsthechris07.github.io/SurvivalGames/commands/). As Markdown: an index in
-https://itsthechris07.github.io/SurvivalGames/llms.txt, every page at `<page>/index.md`, all pages in one file in
-https://itsthechris07.github.io/SurvivalGames/llms-full.txt.
+Documentation: https://itsthechris07.github.io/LayHG/ (configuration:
+https://itsthechris07.github.io/LayHG/configuration/, commands and permissions:
+https://itsthechris07.github.io/LayHG/commands/). As Markdown: an index in
+https://itsthechris07.github.io/LayHG/llms.txt, every page at `<page>/index.md`, all pages in one file in
+https://itsthechris07.github.io/LayHG/llms-full.txt.
 
 ## Rules
 

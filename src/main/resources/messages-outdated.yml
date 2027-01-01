@@ -32,8 +32,8 @@ help_description:
   - 'Beschreibung'
   - 'Description'
 help_title:
-  - 'SurvivalGames help'
-  - 'SurvivalGames-Hilfe'
+  - 'LayHG help'
+  - 'LayHG-Hilfe'
 info_rules_sg:
   - "<gray>Players per team: <yellow>{0}\n<gray>No PvP for the first <yellow>{1} <gray>seconds. One death and you are out!"
   - "<gray>Spieler pro Team: <yellow>{0}\n<gray>Kein PvP in den ersten <yellow>{1} <gray>Sekunden. Ein Tod und du bist raus!"
@@ -52,6 +52,3 @@ spectating:
 team_eliminated:
   - '<red>Das Team {0} <red>ist ausgeschieden!'
   - '<red>Team {0} <red>is out of the game!'
-uhc_scenarios:
-  - '<gray>Scenarios: <yellow>{0}'
-  - '<gray>Szenarien: <yellow>{0}'

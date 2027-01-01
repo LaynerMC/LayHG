@@ -1,6 +1,6 @@
 # Configuration
 
-Everything is in `plugins/SurvivalGames/`. After a change run `/sg reload`. New options of an update are added to your
+Everything is in `plugins/LayHG/`. After a change run `/sg reload`. New options of an update are added to your
 files automatically; your values and comments stay.
 
 ## Files of the plugin
@@ -13,14 +13,12 @@ files automatically; your values and comments stay.
 | `arenas.yml` | the arenas: game type, map, lobby, center, spawn points, players |
 | `lobby.yml` | the [lobby world](getting-started.md#the-lobby-world): its map and spawn |
 | `maps/` | the maps of the arenas and the lobby world (world folders) |
-| `games/<arena>.yml` | a running Varo: state, teams, players, play time, their inventories in the game, backpacks, bounties |
 | `signs.yml` | the join signs |
 | `stats.yml` | the [statistics](#statistics) (with `stats.storage: file`) |
 | `kits.yml` | the [kits](survival-games.md#kits) |
 | `leaderboards.yml` | the [leaderboards](#leaderboards): holograms and signs |
 | `npcs.yml` | the [join NPCs](integrations.md#join-npcs) |
 | `backups/<uuid>.yml` | the inventory, location, ... of players outside of the games while they play (restored after a crash) |
-| `backups/<arena>/<day>.zip`, `<day>_<time>.zip` | the [backups](varo.md#backups) of a Varo |
 | `replays/<id>.sgr` | the recordings of the [replays](replays.md) |
 | `AGENTS.md`, `CLAUDE.md` | notes for [AI assistants](#configuring-with-an-ai-assistant) (written by the plugin) |
 
@@ -36,7 +34,7 @@ files automatically; your values and comments stay.
 | `chat.separate-games` | `true` | players only see the chat of their own game |
 | `chat.format` | `true` | the chat in a game shows the team (false: a chat plugin like EasyPrefix formats it) |
 | `blocked-commands` | `[ enderchest, pv, sell, ah, ... ]` | commands of other plugins that don't work in a game and while watching a replay, because they move items or money (with all their aliases; not for admins) |
-| `<type>.prefix` | `""` | the [prefix](customization.md) of the messages of a game type (empty: `prefix`) |
+| `survival-games.prefix` | `""` | the [prefix](customization.md) of Survival Games messages (empty: `prefix`) |
 | `survival-games.min-players` | `2` | players needed for the lobby countdown |
 | `survival-games.grace-period` | `60` | seconds without PvP after the start |
 | `survival-games.deathmatch.minutes` | `20` | when the deathmatch starts |
@@ -46,22 +44,14 @@ files automatically; your values and comments stay.
 | `survival-games.reveal.minutes` | `12` | when [lightnings](survival-games.md#lightnings) start to show where the players are |
 | `<game type>.advancements` | `false` | players make progress in their advancements while they are in a game |
 | `<game type>.fireworks` | `true` | fireworks for the winners |
-| `varo.play-time` | `15` | minutes every player may play per day |
-| `varo.day-start-hour` | `0` | the hour (0-23) a new day starts |
-| `varo.play-hours` | `[ ]` | the [times of the day](varo.md#playing-every-day) a Varo can be played at, e.g. `[ "18:00-20:00" ]` (empty: always) |
-| `varo.team-size` | `2` | players per team |
-| `varo.strikes` | `[ coordinates, inventory, out ]` | the consequences of the 1st, 2nd, ... [strike](varo.md#strikes) |
-| `varo.peaceful-days`, `inactive-days`, `coordinates-from-day` | `0` | the [optional rules](varo.md#optional-rules) of a Varo |
-| `varo.offline-npc-seconds` | `60` | a villager stands in for players who leave the server |
-| `varo.backups` | `7` | the number of [backups](varo.md#backups) of a Varo that are kept |
 | `stats.storage` | `file` | `file` (`stats.yml`) or `mysql` (see [statistics](#statistics)) |
-| `stats.rating.games` | `[ survival-games ]` | the game types with an [Elo rating](#rating) |
+| `stats.rating.games` | `[ survival-games ]` | the game type with an [Elo rating](#rating) |
 | `stats.achievements.enabled` | `true` | the players get [achievements](#achievements) |
 | `update-checker.enabled` | `true` | looks for new releases on GitHub when the server starts and every 6 hours; admins (`sg.admin`) read it when they join |
-| `sentry.enabled` | `true` | anonymous error reports of SurvivalGames to Sentry, see [Privacy](privacy.md) |
-| `sentry.include-config` | `true` | the reports contain the settings of `config.yml` that differ from the defaults, without passwords, webhooks and addresses |
-| `sentry.lag-threshold` | `1000` | reports where SurvivalGames blocks the server thread for this many milliseconds (lag spikes, freezes), `0`: off |
-| `plugins/bStats/config.yml` | | anonymous statistics ([bStats](https://bstats.org)): servers, players, versions, the settings of the plugin (game types, extras, optional plugins) and how often games and features are used, without any names; `enabled: false` turns them off for all plugins |
+| `sentry.enabled` | `false` | error reporting is disabled by default |
+| `sentry.include-config` | `false` | configuration is not attached to error reports |
+| `sentry.lag-threshold` | `1000` | reports where LayHG blocks the server thread for this many milliseconds (lag spikes, freezes), `0`: off |
+
 | `rewards.enabled` | `false` | [money](#rewards) for kills, wins and games |
 | `replays.enabled` | `true` | the games are recorded and can be watched again (see [replays](replays.md)) |
 | `replays.games` | both | the game types that are recorded |
@@ -76,17 +66,14 @@ Arenas override `min-players`, `max-players`, `team-size` and `world-border.size
 
 `/sg settings` opens a menu with the switches and numbers of the game types in `config.yml`: a click
 turns a switch on or off, numbers are typed (`/sg settings <type> <setting> <value>`, Bedrock players get a form).
-The lists `play-hours` and `strikes` (Varo) and `scenarios` (UHC) are typed too: entries separated by `;`, `-`
 empties the list.
 The same as a command:
 
 ```
-/sg settings varo peaceful-days 2
+/sg settings survival-games grace-period 30
 /sg settings survival-games map-voting.enabled off
-/sg settings varo world-border.damage 0.5
-/sg settings varo play-hours mon-fri 18:00-20:00; sat,sun 14:00-22:00
-/sg settings varo strikes warning; coordinates; out
-/sg settings uhc scenarios cutclean; timber
+/sg settings survival-games world-border.damage 0.5
+
 ```
 
 The change is saved in `config.yml` and works right away. Other lists (`breakable-blocks`, ...) and everything
@@ -94,15 +81,15 @@ outside of the game types are changed in the file.
 
 ## Configuring with an AI assistant
 
-If you let an AI assistant (Claude Code, Codex, Cursor, ...) change the files, open it in `plugins/SurvivalGames/`.
+If you let an AI assistant (Claude Code, Codex, Cursor, ...) change the files, open it in `plugins/LayHG/`.
 The plugin puts `AGENTS.md` there (and `CLAUDE.md`, which only refers to it): which files may be changed, that every
 option is in `config.yml` and nothing may be invented, which files the plugin overwrites while the server runs, how
 the messages work, ... The plugin itself doesn't use any AI.
 
-The documentation is available for AI assistants as Markdown, too: [`llms.txt`](https://itsthechris07.github.io/SurvivalGames/llms.txt)
-lists the pages, [`llms-full.txt`](https://itsthechris07.github.io/SurvivalGames/llms-full.txt) contains all of them in one
+The documentation is available for AI assistants as Markdown, too: [`llms.txt`](https://itsthechris07.github.io/LayHG/llms.txt)
+lists the pages, [`llms-full.txt`](https://itsthechris07.github.io/LayHG/llms-full.txt) contains all of them in one
 file, the button at the top of every page copies it as Markdown, and `<page>/index.md` is the Markdown version of
-a page (for example [`commands/index.md`](https://itsthechris07.github.io/SurvivalGames/commands/index.md)).
+a page (for example [`commands/index.md`](https://itsthechris07.github.io/LayHG/commands/index.md)).
 
 The files are written again on every start and `/sg reload` (an update brings the notes of its version), so changes
 in them are lost. `agent-files: false` in `config.yml` stops writing them; delete them yourself then.
@@ -143,7 +130,7 @@ If the variable isn't set, the console warns once (with the name of the variable
 empty. The name is up to you, `SG_MYSQL_PASSWORD` is only an example.
 
 !!! tip
-    Create a database user of its own for SurvivalGames that only has rights on its database, not `root`. If the
+    Create a database user of its own for LayHG that only has rights on its database, not `root`. If the
     password gets out anyway, nothing else is at risk:
 
     ```sql
@@ -190,11 +177,9 @@ another player. The names and descriptions are texts of `messages.yml` (`achieve
 | Last breath | win with one heart or less |
 | Bounty hunter | collect the bounty on a player |
 | Sponsor | send an item to a player as a spectator |
-| Survivor | win a Varo alive |
-| Spotless | win a Varo without a strike |
 
 Games, kills and wins count over all game types. What a player reached while they were offline (their team won a
-Varo) comes with their next join. Achievements of a statistic show how far a player is (`Veteran (37/50)`).
+comes with their next join. Achievements of a statistic show how far a player is (`Veteran (37/50)`).
 
 An achievement can bring a reward: money of an economy plugin and commands of the console, also for players who are
 offline:

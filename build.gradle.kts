@@ -7,8 +7,8 @@ plugins {
     id("io.papermc.hangar-publish-plugin") version "0.1.4"
 }
 
-group = "com.christian34.survivalgames"
-version = "1.5.2"
+group = "net.laynermc.layhg"
+version = "1.0.0"
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -36,7 +36,7 @@ repositories {
 // the oldest Paper version the plugin supports, so that it can't use newer API by accident;
 // -PpaperApi=<version> compiles against a newer one to find API changes early (the tests use MockBukkit and the API
 // of 26.3)
-val paperApi = providers.gradleProperty("paperApi").getOrElse("1.21.11-R0.1-SNAPSHOT")
+val paperApi = providers.gradleProperty("paperApi").getOrElse("26.3.build.278-stable")
 
 dependencies {
     // Paper API already ships Adventure (incl. MiniMessage + legacy serializer)
@@ -77,7 +77,7 @@ dependencies {
 
     // tests run the plugin against a mocked Paper server; newer Paper builds than this one can have registries
     // MockBukkit doesn't know yet ("Null JSON element while retrieving ...") - update both together
-    testImplementation("io.papermc.paper:paper-api:26.3.build.273-stable")
+    testImplementation("io.papermc.paper:paper-api:26.3.build.278-stable")
     testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.134.1")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -226,26 +226,26 @@ tasks {
             doFirst { logger.warn("relocateLibraries=false: libraries are not relocated, do not release this jar") }
             return@shadowJar
         }
-        relocate("org.incendo.cloud", "com.christian34.survivalgames.libs.cloud")
-        relocate("io.leangen.geantyref", "com.christian34.survivalgames.libs.geantyref")
+        relocate("org.incendo.cloud", "net.laynermc.layhg.libs.cloud")
+        relocate("io.leangen.geantyref", "net.laynermc.layhg.libs.geantyref")
         // bStats refuses to start unless relocated
-        relocate("org.bstats", "com.christian34.survivalgames.libs.bstats")
-        relocate("io.sentry", "com.christian34.survivalgames.libs.sentry")
+        relocate("org.bstats", "net.laynermc.layhg.libs.bstats")
+        relocate("io.sentry", "net.laynermc.layhg.libs.sentry")
     }
 }
 
 // uploads to Modrinth (modrinth, run by .github/workflows/release.yml) and Hangar (publishPluginPublicationToHangar,
 // not in the workflow, uploaded by hand);
 // -PpublishDryRun only shows what Modrinth would get
-val minecraftVersions = listOf("1.21.11", "26.1.1", "26.1.2", "26.2", "26.3")
+val minecraftVersions = listOf("26.3")
 // the release notes, written by the workflow
 val releaseNotes = providers.gradleProperty("releaseNotes").map { file(it).readText() }
-    .orElse("See https://github.com/itsthechris07/SurvivalGames/releases")
+    .orElse("See https://github.com/LaynerMC/LayHG/releases")
 
 modrinth {
     // token: MODRINTH_TOKEN environment variable; the project has to exist on Modrinth with this slug
-    projectId = "survivalgames-varo"
-    versionName = "SurvivalGames $version"
+    projectId = "layhg"
+    versionName = "LayHG $version"
     versionType = "release"
     uploadFile.set(tasks.shadowJar)
     gameVersions.addAll(minecraftVersions)
@@ -267,7 +267,7 @@ modrinth {
 hangarPublish {
     publications.register("plugin") {
         // the project has to exist on Hangar with this name
-        id = "SurvivalGames"
+        id = "LayHG"
         version = project.version.toString()
         channel = "Release"
         changelog = releaseNotes

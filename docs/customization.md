@@ -6,7 +6,7 @@ Set `language` in `config.yml` and run `/sg reload`:
 
 - `en`: English (`messages.yml`)
 - `de`: German (`messages_de.yml`)
-- your own language: put a translated `messages_<language>.yml` (e.g. `messages_fr.yml`) into `plugins/SurvivalGames` and set
+- your own language: put a translated `messages_<language>.yml` (e.g. `messages_fr.yml`) into `plugins/LayHG` and set
   `language: fr`. Texts missing in your file are English.
 
 ## Changing texts
@@ -23,7 +23,7 @@ game_won_solo: '<yellow>{0} <gold>has won in {1}<gold>!'
 - Write `\<` for a normal `<`.
 - Several lines of item texts are separated by `\n`.
 - The prefix of all messages is `prefix` in `config.yml` (empty: none). Every game type can have its own: `prefix` in its
-  section (`survival-games`, `varo`, `uhc`, `duels`), e.g. `uhc.prefix: "<dark_gray>[<red>UHC<dark_gray>]"`. It is used for
+  section (`survival-games`), e.g. `survival-games.prefix: "<dark_gray>[<gold>SG<dark_gray>]"`. It is used for
   the messages of the game and for everything a player in that game gets (commands, kits, bounties, ...); empty
   uses `prefix`. `/sg reload` applies a change.
 

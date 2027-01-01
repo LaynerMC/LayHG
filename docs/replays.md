@@ -1,6 +1,6 @@
 # Replays
 
-The games are recorded while they are played and can be watched again afterwards: the players with their skins, what
+Survival Games rounds are recorded while they are played and can be watched again afterwards: the players with their skins, what
 they hold and wear, their hits and deaths, arrows and other projectiles, the blocks that change, the world border, the
 time of day and the messages of the game (kills, deathmatch, ...). Chat messages of the players are **not** recorded.
 
@@ -52,20 +52,6 @@ the arena and the time it began, e.g. `forest-20261010-183000`. Rounds shorter t
 
 Arenas with a generated world are generated again with the same seed for the replay.
 
-## Varo
-
-A Varo gets **one recording per day** (`<arena>-day-<date>`, e.g. `varo-day-2026-10-10`). The time of the recording
-only runs while somebody plays, so the play times of the day follow each other without the hours in between; the bar
-above the hotbar also shows the time of day it was.
-
-The replay of a day is played in the [backup](varo.md#backups) of the world from the beginning of that day, so the
-bases the players built before are there. Keep at least as many backups (`varo.backups`) as recordings
-(`replays.keep`); without the backup the replay shows the world as it was when the Varo began.
-
-!!! note
-    While a Varo is running only admins (`sg.admin`) can watch its recordings: they show where everybody is and what
-    they have. When it is over, everybody can.
-
 ## Settings
 
 ```yaml
@@ -74,14 +60,13 @@ replays:
   # the game types that are recorded
   games:
     - survival-games
-    - varo
   # the newest recordings that are kept per arena, 0: all of them
   keep: 10
   # the replays that can be watched at the same time - every one has its own world
   max-playbacks: 2
 ```
 
-The recordings are saved as compressed files `plugins/SurvivalGames/replays/<id>.sgr`. In a [network](network.md)
+The recordings are saved as compressed files `plugins/LayHG/replays/<id>.sgr`. In a [network](network.md)
 the recordings are on the server the game was played on.
 
 ## What a replay doesn't show
