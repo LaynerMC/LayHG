@@ -391,6 +391,40 @@ if bounty_test.exists():
     test = replace_between(test, "    @Test\n    void bountiesOfAVaroAreSaved()", "\n}", "", "Varo bounty persistence test")
     write(bounty_test, test)
 
+# Remove any remaining tests that exercise deleted game modes, preserving shared test coverage.
+legacy_test_pattern = re.compile(r"\b(?:VaroGame|UhcGame|DuelsGame|Backups|PlayHours)\b|GameType\.(?:VARO|UHC|DUELS)|getDuels\(")
+for test_file in Path("src/test/java").rglob("*.java"):
+    test = read(test_file)
+    test = re.sub(r"^import .*\.(?:VaroGame|Backups|PlayHours|UhcGame|Duels|DuelsGame);\n", "", test, flags=re.M)
+    cursor = 0
+    while True:
+        annotation = re.search(r"(?m)^[ \t]*@(?:Test|ParameterizedTest|RepeatedTest)\b", test[cursor:])
+        if annotation is None:
+            break
+        start = cursor + annotation.start()
+        opening = test.find("{", cursor + annotation.end())
+        if opening < 0:
+            break
+        depth = 0
+        end = -1
+        for index in range(opening, len(test)):
+            if test[index] == "{":
+                depth += 1
+            elif test[index] == "}":
+                depth -= 1
+                if depth == 0:
+                    end = index + 1
+                    break
+        if end < 0:
+            break
+        block = test[start:end]
+        if legacy_test_pattern.search(block):
+            test = test[:start] + test[end:]
+            cursor = start
+        else:
+            cursor = end
+    write(test_file, test)
+
 # Verify the removed implementations are no longer present or referenced.
 for path in (Path("src/main/java"), Path("src/test/java")):
     for file in path.rglob("*.java"):
