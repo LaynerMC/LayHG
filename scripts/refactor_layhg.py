@@ -391,6 +391,29 @@ if bounty_test.exists():
     test = replace_between(test, "    @Test\n    void bountiesOfAVaroAreSaved()", "\n}", "", "Varo bounty persistence test")
     write(bounty_test, test)
 
+# Convert the shared item-restriction tests from their former Varo fixture to Survival Games.
+restrictions_test = Path("src/test/java/net/laynermc/layhg/modules/RestrictionsTest.java")
+if restrictions_test.exists():
+    test = read(restrictions_test)
+    test = test.replace(f"import {NEW_PACKAGE}.game.VaroGame;\n", "")
+    test = test.replace("Rules for items in a Varo:", "Rules for items in Survival Games:")
+    test = test.replace("private VaroGame game;", "private SurvivalGame game;")
+    test = test.replace('        config().set("varo.start-countdown", 1);\n', "")
+    test = test.replace('        config().set("varo.combat-radius", 0);\n', "")
+    test = test.replace('        game = (VaroGame) createGame("varo1", GameType.VARO, 3);',
+                        '        config().set("survival-games.lobby-countdown", 1);\n'
+                        '        config().set("survival-games.start-countdown", 1);\n'
+                        '        config().set("survival-games.grace-period", 0);\n'
+                        '        config().set("modules.restrictions.games", List.of("survival-games"));\n'
+                        '        game = (SurvivalGame) createGame("arena1", GameType.SURVIVAL_GAMES, 3);')
+    test = test.replace("varo1", "arena1")
+    test = test.replace('        // Survival Games isn\\'t in modules.restrictions.games\n',
+                        '        config().set("modules.restrictions.games", List.of());\n')
+    test = test.replace('SurvivalGame sg = (SurvivalGame) createGame("arena1", GameType.SURVIVAL_GAMES, 4);',
+                        'SurvivalGame sg = (SurvivalGame) createGame("arena2", GameType.SURVIVAL_GAMES, 4);')
+    test = test.replace('"sg join arena1"', '"sg join arena2"')
+    write(restrictions_test, test)
+
 # Remove any remaining tests that exercise deleted game modes, preserving shared test coverage.
 legacy_test_pattern = re.compile(r"\b(?:VaroGame|UhcGame|DuelsGame|Backups|PlayHours)\b|GameType\.(?:VARO|UHC|DUELS)|getDuels\(")
 for test_file in Path("src/test/java").rglob("*.java"):
