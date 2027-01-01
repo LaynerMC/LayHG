@@ -22,6 +22,7 @@ public final class PartyManager {
     public Party getParty(Player p){return getParty(p.getUniqueId());}
     public boolean isPartyChatOn(UUID id){return chatOn.contains(id);}
     public UUID getTeamParty(Player p){Party party=getParty(p);return party==null?null:party.getLeader();}
+    public boolean canControlTeam(Player p){Party party=getParty(p);return party==null||party.isLeader(p.getUniqueId());}
     private String prefix(){return "§8[§bParty§8] §7";}
     private void msg(Player p,String s){p.sendMessage(LegacyComponentSerializer.legacySection().deserialize(prefix()+s));}
     private Party ensure(Player p){Party party=getParty(p.getUniqueId());if(party==null){party=new Party(p.getUniqueId());parties.put(p.getUniqueId(),party);}return party;}
