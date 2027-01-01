@@ -53,6 +53,6 @@ public final class PartyManager {
     public void onJoin(Player p){Party party=getParty(p);if(party!=null)broadcast(party,p.getName()+" reconnected.");}
     public void onLeaderJoined(Player leader, net.laynermc.layhg.game.Game game){
         Party party=getParty(leader);if(party==null||!party.isLeader(leader.getUniqueId()))return;
-        for(Player member:party.onlineMembers()){if(member.equals(leader))continue;var user=plugin.getUser(member);if(user.getGame()!=null)continue;if(game.getState()!=net.laynermc.layhg.game.GameState.LOBBY||game.getParticipants().size()>=game.getMaxPlayers())break;game.join(user);}
+        if(!plugin.getFileManager().getConfigFile().getBoolean("parties.join-together", true))return;\n        for(Player member:party.onlineMembers()){if(member.equals(leader))continue;var user=plugin.getUser(member);if(user.getGame()!=null)continue;if(game.getState()!=net.laynermc.layhg.game.GameState.LOBBY||game.getParticipants().size()>=game.getMaxPlayers())break;game.join(user);}
     }
 }
