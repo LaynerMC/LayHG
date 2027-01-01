@@ -262,38 +262,6 @@ public class UsageStats {
     }
 
     /**
-     * @return the scenarios of UHC that are turned on (only servers with a UHC arena)
-     */
-    Map<String, Integer> uhcScenarios() {
-        Map<String, Integer> values = new HashMap<>();
-        if (!hasArena(GameType.UHC)) return values;
-        for (String scenario : config().getData().getStringList("uhc.scenarios")) {
-            values.put(scenario.trim().toLowerCase(Locale.ROOT), 1);
-        }
-        if (values.isEmpty()) values.put("none", 1);
-        return values;
-    }
-
-    /**
-     * @return the optional rules of a Varo that are turned on (only servers with a Varo arena)
-     */
-    Map<String, Integer> varoRules() {
-        Map<String, Integer> values = new HashMap<>();
-        if (!hasArena(GameType.VARO)) return values;
-        if (!config().getData().getStringList("varo.play-hours").isEmpty()) values.put("play hours", 1);
-        if (config().getInt("varo.peaceful-days") > 0) values.put("peaceful days", 1);
-        if (config().getInt("varo.inactive-days") > 0) values.put("inactive days", 1);
-        if (config().getInt("varo.coordinates-from-day") > 0) values.put("daily coordinates", 1);
-        if (!config().getData().getStringList("varo.strikes").isEmpty()) values.put("strikes", 1);
-        if (config().getInt("varo.backups") > 0) values.put("backups", 1);
-        if (config().getInt("varo.offline-npc-seconds") > 0) values.put("offline npc", 1);
-        if (config().getInt("varo.combat-radius") > 0) values.put("combat radius", 1);
-        if (config().getInt("varo.join-protection") > 0) values.put("join protection", 1);
-        if (config().getInt("varo.world-border.size") > 0) values.put("world border", 1);
-        return values;
-    }
-
-    /**
      * @return the players (without spectators) in the games of the type
      */
     int players(GameType type) {
