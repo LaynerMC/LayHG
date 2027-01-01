@@ -448,6 +448,11 @@ for test_file in Path("src/test/java").rglob("*.java"):
             cursor = end
     write(test_file, test)
 
+# Remove test classes dedicated to deleted standalone systems.
+for test_file in Path("src/test/java").rglob("*Test.java"):
+    if re.search(r"Varo|Uhc|Duels|PlayHours|Backups", test_file.stem, re.I):
+        test_file.unlink()
+
 # Verify the removed implementations are no longer present or referenced.
 for path in (Path("src/main/java"), Path("src/test/java")):
     for file in path.rglob("*.java"):
