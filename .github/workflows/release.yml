@@ -57,8 +57,8 @@ jobs:
           fi
           flags=""
           case "$VERSION" in *-*) flags="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" "build/libs/SurvivalGames-$VERSION.jar" \
-            --title "SurvivalGames $VERSION" --notes-file notes.md $flags
+          gh release create "$GITHUB_REF_NAME" "build/libs/LayHG-$VERSION.jar" \
+            --title "LayHG $VERSION" --notes-file notes.md $flags
 
   publish:
     needs: release
