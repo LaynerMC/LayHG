@@ -427,10 +427,10 @@ update-checker:
 # without player names, uuids or the address of the server - set to false to send nothing
 # (the anonymous statistics of bStats are disabled in plugins/bStats/config.yml)
 sentry:
-  enabled: true
+  enabled: false
   # attaches the settings of this file that differ from the defaults, so the error can be reproduced with the same
   # settings; passwords, webhooks, database and server addresses, uuids and player names are removed first
-  include-config: true
+  include-config: false
   # reports where the plugin blocks the server thread for this many milliseconds (lag spikes, freezes), 0: off
   lag-threshold: 1000
 
