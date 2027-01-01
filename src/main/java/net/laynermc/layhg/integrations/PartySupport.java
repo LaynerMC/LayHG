@@ -1,7 +1,6 @@
 package net.laynermc.layhg.integrations;
 
 import net.laynermc.layhg.LayHG;
-import net.laynermc.layhg.game.Game;
 import net.laynermc.layhg.party.PartyManager;
 import org.bukkit.entity.Player;
 import java.util.UUID;
@@ -15,6 +14,5 @@ public final class PartySupport {
     public boolean canControlTeam(Player player) { return manager.canControlTeam(player); }
     public java.util.List<Player> getFollowers(Player leader) { return manager.getFollowers(leader); }
     public int getPartySize(Player player) { return manager.getPartySize(player); }
-    public void onLeaderJoined(Player leader, Game game) { manager.onLeaderJoined(leader, game); }
     public void reload() { manager.reload(); }
 }
