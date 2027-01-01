@@ -172,7 +172,7 @@ class MenusTest extends PluginTestBase {
     void newArenasGetAFreeValidName() {
         assertEquals("castle", AdminMenus.freeName("castle", name -> false));
         assertEquals("my_world_1", AdminMenus.freeName("my world-1", name -> false));
-        assertEquals("arena_3", AdminMenus.freeName("uhc", name -> name.equals("uhc") || name.equals("uhc_2")));
+        assertEquals("arena_3", AdminMenus.freeName("arena", name -> name.equals("arena") || name.equals("arena_2")));
         assertEquals(28, AdminMenus.freeName("a".repeat(40), name -> false).length());
     }
 

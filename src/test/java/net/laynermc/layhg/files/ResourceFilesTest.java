@@ -141,7 +141,6 @@ class ResourceFilesTest extends PluginTestBase {
         assertEquals("standalone", config().getString("network.mode"));
         assertEquals(60, config().getInt("survival-games.lobby-countdown"));
         assertEquals(10, config().getInt("survival-games.start-countdown"));
-        assertEquals(10, config().getInt("survival-games.start-countdown"));
         assertTrue(config().getBoolean("modules.backpack.enabled"));
     }
 

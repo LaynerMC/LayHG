@@ -70,7 +70,7 @@ class LeaderboardsTest extends PluginTestBase {
     @Test
     void hologramsAreSavedAndRemoved() {
         execute(admin, "sg leaderboard create rating survival-games");
-        assertContains(messages(admin), "The leaderboard of Rating (Varo) has been created.");
+        assertContains(messages(admin), "The leaderboard of Rating (Survival Games) has been created.");
         seconds(1);
         YamlConfiguration saved = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), "leaderboards.yml"));
         String id = leaderboards().getHolograms().getFirst().id();
@@ -82,7 +82,7 @@ class LeaderboardsTest extends PluginTestBase {
         assertNull(saved.getString("holograms." + id + ".entity"));
 
         execute(admin, "sg leaderboard list");
-        assertContains(messages(admin), "Hologram Rating (Varo) - world 8 71 8");
+        assertContains(messages(admin), "Hologram Rating (Survival Games) - world 8 71 8");
 
         admin.teleport(new Location(world, 60, 70, 60));
         execute(admin, "sg leaderboard remove");
