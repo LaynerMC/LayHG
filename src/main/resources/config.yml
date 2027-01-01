@@ -46,7 +46,7 @@ stats:
     # console ({player}, {uuid}, {achievement}) - for every achievement (all) or one (e.g. legend)
     money: 0
     commands:
-      all: [ ]
+      all: []
   # seasons: /sg season end (admins) keeps the best players of the season (/sg season <number>), runs the rewards of
   # the best players of the ranking and sets the statistics of reset to 0 - in a network on one server only
   seasons:
@@ -55,9 +55,9 @@ stats:
     reset: [ rating ]
     # commands of the console per place ({player}, {uuid}, {place}, {season}, {value})
     rewards:
-      1: [ ]
-      2: [ ]
-      3: [ ]
+      1: []
+      2: []
+      3: []
 
 # standalone: the games run next to each other on this server (players join with /sg join or a [sg] sign)
 # game: this server runs exactly one game (network.arena), the players come from the lobby server and go back there
@@ -204,8 +204,8 @@ modules:
     # (0: banned) - e.g. banned-items: [ totem_of_undying, end_crystal ], max-enchantments: { sharpness: 3 }
     enabled: true
     games: []
-    banned-items: [ ]
-    banned-potions: [ ]
+    banned-items: []
+    banned-potions: []
     max-enchantments: { }
   sponsor:
     # spectators (also players who are out) send items to the players alive and pay with the money of an economy
