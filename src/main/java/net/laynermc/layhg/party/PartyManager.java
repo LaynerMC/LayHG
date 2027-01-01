@@ -14,17 +14,18 @@ public final class PartyManager {
     private final LayHG plugin;
     private final Map<UUID,Party> parties=new HashMap<>();
     private final Map<UUID,Map<UUID,Long>> invites=new HashMap<>();
+    private final Map<UUID,Map<UUID,Long>> rejectCooldowns=new HashMap<>();
     private final Set<UUID> chatOn=ConcurrentHashMap.newKeySet();
-    private int maxSize=4, inviteSeconds=60;
+    private int maxSize=4, inviteSeconds=60, rejectCooldownSeconds=300;
     public PartyManager(LayHG plugin){this.plugin=plugin;reload();}
-    public void reload(){var c=plugin.getFileManager().getConfigFile();maxSize=Math.max(2,c.getInt("parties.max-size"));inviteSeconds=Math.max(10,c.getInt("parties.invite-expire-seconds"));}
+    public void reload(){var c=plugin.getFileManager().getConfigFile();maxSize=Math.max(2,c.getInt("parties.max-size"));inviteSeconds=Math.max(10,c.getInt("parties.invite-expire-seconds"));rejectCooldownSeconds=Math.max(0,c.getInt("parties.invite-cooldown-seconds"));}
     public Party getParty(UUID id){return parties.get(id);}
     public Party getParty(Player p){return getParty(p.getUniqueId());}
     public boolean isPartyChatOn(UUID id){return chatOn.contains(id);}
     public UUID getTeamParty(Player p){Party party=getParty(p);return party==null||!plugin.getFileManager().getConfigFile().getBoolean("parties.same-team")?null:party.getLeader();}
     public List<Player> getFollowers(Player leader){Party party=getParty(leader);if(party==null||!party.isLeader(leader.getUniqueId())||!plugin.getFileManager().getConfigFile().getBoolean("parties.join-together"))return List.of();return party.onlineMembers().stream().filter(member->!member.equals(leader)).toList();}
     public int getPartySize(Player player){Party party=getParty(player);return party==null?1:party.size();}
-    public boolean canControlTeam(Player p){Party party=getParty(p);return party==null||party.isLeader(p.getUniqueId());}
+    public boolean canControlTeam(Player p){Party party=getParty(p);return party==null||!plugin.getFileManager().getConfigFile().getBoolean("parties.same-team")||party.isLeader(p.getUniqueId());}
     private String prefix(){return "§8[§bParty§8] §7";}
     private void msg(Player p,String s){p.sendMessage(LegacyComponentSerializer.legacySection().deserialize(prefix()+s));}
     private Party ensure(Player p){Party party=getParty(p.getUniqueId());if(party==null){party=new Party(p.getUniqueId());parties.put(p.getUniqueId(),party);}return party;}
