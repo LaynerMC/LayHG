@@ -207,7 +207,7 @@ public class LayHG extends JavaPlugin {
             Debug.warn("Couldn't register the commands of LayHG: " + ex);
         }
         register(new PlayerListener(this), new ProtectionListener(this), new TeleportListener(this),
-                new CommandListener(this), new PartyListener(partySupport.getManager()),
+                new CommandListener(this), new PartyListener(this, partySupport.getManager()),
                 new Menu.ChestListener(), buildMode, backpack, new ChestLock(this), gravityGrenade, new ToxicRain(this),
                 new ForceField(this), stats, inventoryView, leaderboards, new Restrictions(this), replays, replays.getRecordingListener());
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
