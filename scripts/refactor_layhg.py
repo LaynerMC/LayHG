@@ -287,12 +287,12 @@ if config_path.exists():
             del lines[start:end]
     cleaned = []
     for line in lines:
-        match = re.match(r"^(\\s*games:\\s*)\\[(.*)\\](\\s*(?:#.*)?)$", line)
+        match = re.match(r"^(\s*games:\s*)\[(.*)\](\s*(?:#.*)?)$", line)
         if match:
             values = [value.strip() for value in match.group(2).split(",")
                       if value.strip() and value.strip().lower() not in {"varo", "uhc", "duels"}]
             line = match.group(1) + ("[ " + ", ".join(values) + " ]" if values else "[]") + match.group(3)
-        if re.match(r"^\\s*#.*\\b(varo|uhc|duels?)\\b", line, re.I):
+        if re.match(r"^\s*#.*\b(varo|uhc|duels?)\b", line, re.I):
             continue
         cleaned.append(line)
     lines = cleaned
@@ -329,10 +329,10 @@ if messages_path.exists():
             skip = bool(re.search(r"varo|uhc|duel", key, re.I) or key in obsolete)
         if skip:
             continue
-        if line.startswith("#") and re.search(r"\\b(varo|uhc|duel)\\b", line, re.I):
+        if line.startswith("#") and re.search(r"\b(varo|uhc|duel)\b", line, re.I):
             continue
         cleaned.append(line)
-    write(messages_path, "\\n".join(cleaned) + "\\n")
+    write(messages_path, "\n".join(cleaned) + "\n")
 
 # Branding in text resources; preserve original author attribution in source and NOTICE.
 for base in (Path("src/main/resources"), Path("docs"), Path(".github"), Path(".")):
