@@ -23,7 +23,7 @@ public final class PartyManager {
     public boolean isPartyChatOn(UUID id){return chatOn.contains(id);}
     public UUID getTeamParty(Player p){Party party=getParty(p);return party==null?null:party.getLeader();}
     private String prefix(){return "§8[§bParty§8] §7";}
-    private void msg(Player p,String s){p.sendMessage(Component.text(prefix()+s));}
+    private void msg(Player p,String s){p.sendMessage(LegacyComponentSerializer.legacySection().deserialize(prefix()+s));}
     private Party ensure(Player p){Party party=getParty(p.getUniqueId());if(party==null){party=new Party(p.getUniqueId());parties.put(p.getUniqueId(),party);}return party;}
     private void broadcast(Party party,String message){for(Player p:party.onlineMembers())msg(p,message);}
     private void removeParty(Party party,String message){for(UUID id:party.getMembers()){parties.remove(id);chatOn.remove(id);Player p=Bukkit.getPlayer(id);if(p!=null)msg(p,message);}}
