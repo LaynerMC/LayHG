@@ -64,7 +64,7 @@ public class SurvivalGame extends RoundGame {
     }
 
     public java.util.List<String> scenarioOptions() {
-        return plugin.getFileManager().getConfigFile().getStringList("scenario-voting.options");
+        return plugin.getFileManager().getConfigFile().getData().getStringList("scenario-voting.options");
     }
 
     public int scenarioVotes(String rule) {
@@ -72,7 +72,7 @@ public class SurvivalGame extends RoundGame {
     }
 
     public boolean scenarioVotingEnabled() {
-        return plugin.getFileManager().getConfigFile().getBoolean("scenario-voting.enabled", true);
+        return plugin.getFileManager().getConfigFile().getData().getBoolean("scenario-voting.enabled", true);
     }
 
     /** Preserve the lobby scenario decision when map voting moves its players. */

@@ -90,20 +90,20 @@ public class CommandLayHG {
                 || game.getParticipant(player.getUniqueId()) == null) return;
         net.laynermc.layhg.lib.Menu menu = new net.laynermc.layhg.lib.Menu(
                 net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacyAmpersand()
-                        .deserialize(plugin().getFileManager().getConfigFile().getString("scenario-voting.title", "&8Scenario Voting")));
+                        .deserialize(plugin().getFileManager().getConfigFile().getData().getString("scenario-voting.title", "&8Scenario Voting")));
         for (String rule : game.scenarioOptions()) {
             if (!rule.equalsIgnoreCase("normal") && plugin().getQuell().find(rule) == null) continue;
             String path = "scenario-voting.items." + rule;
-            org.bukkit.Material material = org.bukkit.Material.matchMaterial(plugin().getFileManager().getConfigFile().getString(path + ".material", "PAPER"));
+            org.bukkit.Material material = org.bukkit.Material.matchMaterial(plugin().getFileManager().getConfigFile().getData().getString(path + ".material", "PAPER"));
             if (material == null || !material.isItem()) material = org.bukkit.Material.PAPER;
-            String name = plugin().getFileManager().getConfigFile().getString(path + ".name", rule);
-            String lore = plugin().getFileManager().getConfigFile().getString("scenario-voting.vote-lore", "&7Votes: &f{votes}");
+            String name = plugin().getFileManager().getConfigFile().getData().getString(path + ".name", rule);
+            String lore = plugin().getFileManager().getConfigFile().getData().getString("scenario-voting.vote-lore", "&7Votes: &f{votes}");
             var serializer = net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacyAmpersand();
             menu.button(org.bukkit.inventory.ItemStack.of(material), serializer.deserialize(name),
                     java.util.List.of(serializer.deserialize(lore.replace("{votes}", Integer.toString(game.scenarioVotes(rule))))),
                     clicker -> {
                         if (game.voteScenario(clicker, rule)) {
-                            String message = plugin().getFileManager().getConfigFile().getString("scenario-voting.voted", "&aVoted for {scenario}.");
+                            String message = plugin().getFileManager().getConfigFile().getData().getString("scenario-voting.voted", "&aVoted for {scenario}.");
                             clicker.sendMessage(serializer.deserialize(message.replace("{scenario}", name)));
                         }
                     });
@@ -318,7 +318,7 @@ public class CommandLayHG {
      */
     public static String formatDate(long time) {
         try {
-            return DateTimeFormatter.ofPattern(String.valueOf(plugin().getFileManager().getConfigFile().getString("date-format")))
+            return DateTimeFormatter.ofPattern(String.valueOf(plugin().getFileManager().getConfigFile().getData().getString("date-format")))
                     .withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(time));
         } catch (IllegalArgumentException ex) {
             return Instant.ofEpochMilli(time).toString();
