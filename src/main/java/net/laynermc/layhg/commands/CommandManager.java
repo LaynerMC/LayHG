@@ -1,6 +1,7 @@
 package net.laynermc.layhg.commands;
 
 import net.laynermc.layhg.LayHG;
+import net.laynermc.layhg.party.PartyCommand;
 import net.laynermc.layhg.arena.Arena;
 import net.laynermc.layhg.commands.arguments.ArenaArgument;
 import net.laynermc.layhg.commands.arguments.TeamArgument;
@@ -109,6 +110,7 @@ public class CommandManager {
         annotationParser.parse(new CommandLayHG(this));
         // before CommandGame: it uses the suggestions "team-colors" of CommandTeam
         annotationParser.parse(new CommandTeam());
+        annotationParser.parse(new PartyCommand(LayHG.getInstance().getPartySupport().getManager()));
         annotationParser.parse(new CommandGame());
         annotationParser.parse(new CommandArena());
         annotationParser.parse(new CommandMap());
