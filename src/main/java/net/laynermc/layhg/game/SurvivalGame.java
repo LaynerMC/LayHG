@@ -57,8 +57,9 @@ public class SurvivalGame extends RoundGame {
     private final java.util.Map<java.util.UUID, String> scenarioVotes = new java.util.HashMap<>();
 
     public boolean voteScenario(Player player, String rule) {
-        if (getState() != GameState.LOBBY || getParticipant(player.getUniqueId()) == null) return false;
+        if (!scenarioVotingEnabled() || getState() != GameState.LOBBY || getParticipant(player.getUniqueId()) == null) return false;
         if (!scenarioOptions().contains(rule)) return false;
+        if (!rule.equalsIgnoreCase("normal") && plugin.getQuell().find(rule) == null) return false;
         scenarioVotes.put(player.getUniqueId(), rule);
         return true;
     }
@@ -68,7 +69,9 @@ public class SurvivalGame extends RoundGame {
     }
 
     public int scenarioVotes(String rule) {
-        return (int) scenarioVotes.values().stream().filter(rule::equals).count();
+        return (int) scenarioVotes.entrySet().stream()
+                .filter(vote -> getParticipant(vote.getKey()) != null && rule.equals(vote.getValue()))
+                .count();
     }
 
     public boolean scenarioVotingEnabled() {
