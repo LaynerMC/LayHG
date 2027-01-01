@@ -438,6 +438,17 @@ public final class AdminMenus {
             menu.button(icon(Material.NETHERITE_SWORD), i18n(LangText.GUI_CONTROL_DEATHMATCH),
                     I.itemLines(LangText.GUI_CONTROL_DEATHMATCH_LORE), run(command + "deathmatch", again));
         }
+        menu.button(icon(Material.PLAYER_HEAD), i18n(LangText.GUI_CONTROL_PLAYERS),
+                I.itemLines(LangText.GUI_CONTROL_PLAYERS_LORE, game.getAlive().size(), game.getParticipants().size()),
+                clicker -> openPlayers(clicker, arena));
+        if (arena.getTeamSize() > 1) {
+            menu.button(icon(Material.WHITE_BANNER), i18n(LangText.GUI_CONTROL_TEAMS),
+                    I.itemLines(LangText.GUI_CONTROL_TEAMS_LORE), clicker -> Menus.run(clicker, command + "teams"));
+        }
+        if (game.isSpectatable() && mayWatch(plugin().getUser(player), game)) {
+            menu.button(icon(Material.ENDER_EYE), i18n(LangText.GUI_CONTROL_WATCH),
+                    I.itemLines(LangText.GUI_CONTROL_WATCH_LORE), clicker -> watch(clicker, game));
+        }
         menu.button(icon(Material.BARRIER), i18n(LangText.GUI_CONTROL_STOP),
                 I.itemLines(LangText.GUI_CONTROL_STOP_LORE),
                 run(command + "stop", again));
