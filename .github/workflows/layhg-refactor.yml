@@ -22,145 +22,17 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v6
 
-      - name: Refactor namespace and finish single-mode cleanup
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          import shutil
-
-          root = Path(".")
-          legacy = "com/christian34/survivalgames"
-          for source_root in (Path("src/main/java") / legacy, Path("src/test/java") / legacy):
-              if not source_root.exists():
-                  continue
-              target_root = source_root.parents[2] / "net/laynermc/layhg"
-              if target_root.exists():
-                  shutil.rmtree(target_root)
-              target_root.parent.mkdir(parents=True, exist_ok=True)
-              shutil.move(str(source_root), str(target_root))
-              old_parent = source_root.parents[1]
-              if old_parent.exists():
-                  shutil.rmtree(old_parent)
-
-          # Rename the plugin entry class and its file, then update all Java references.
-          main_root = Path("src/main/java/net/laynermc/layhg")
-          old_main = main_root / "SurvivalGames.java"
-          wrapper = main_root / "LayHG.java"
-          if wrapper.exists():
-              wrapper.unlink()
-          if old_main.exists():
-              old_main.rename(main_root / "LayHG.java")
-
-          for base in (Path("src/main/java"), Path("src/test/java")):
-              if not base.exists():
-                  continue
-              for path in base.rglob("*.java"):
-                  text = path.read_text(encoding="utf-8")
-                  text = text.replace("com.christian34.survivalgames", "net.laynermc.layhg")
-                  text = text.replace("SurvivalGames", "LayHG")
-                  text = text.replace("@author LaynerMC", "@author Christian34 (original work); modifications by LaynerMC")
-                  path.write_text(text, encoding="utf-8")
-
-          # Remove the remaining Varo/UHC-only metrics helpers and any stale game type enum references.
-          usage = Path("src/main/java/net/laynermc/layhg/UsageStats.java")
-          if usage.exists():
-              text = usage.read_text(encoding="utf-8")
-              start = text.find("    /**\n     * @return the scenarios of UHC")
-              end = text.find("    /**\n     * @return the players (without spectators)", start)
-              if start >= 0 and end > start:
-                  text = text[:start] + text[end:]
-              text = text.replace("import net.laynermc.layhg.game.VaroGame;\n", "")
-              usage.write_text(text, encoding="utf-8")
-
-          # Remove stale comments that describe the deleted game modes.
-          for base in (Path("src/main/java"), Path("src/test/java")):
-              if base.exists():
-                  for path in base.rglob("*.java"):
-                      lines = path.read_text(encoding="utf-8").splitlines()
-                      lines = [line for line in lines if not (line.lstrip().startswith(("//", "*", "/**")) and re.search(r"\b(Varo|UHC|Duels?)\b|varo|uhc|duel", line, re.I))]
-                      path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-          # English-only config and project branding.
-          for base in (Path("src/main/resources"), Path("docs"), Path(".github"), Path(".")):
-              if not base.exists():
-                  continue
-              for path in base.rglob("*"):
-                  if not path.is_file() or path.suffix.lower() not in {".yml", ".yaml", ".md", ".kts", ".properties"}:
-                      continue
-                  if ".git" in path.parts or "build" in path.parts:
-                      continue
-                  try:
-                      text = path.read_text(encoding="utf-8")
-                  except UnicodeDecodeError:
-                      continue
-                  text = text.replace("SurvivalGames", "LayHG").replace("Christian34", "Christian34")
-                  path.write_text(text, encoding="utf-8")
-
-          # LayHG ships only English messages.
-          german = Path("src/main/resources/messages_de.yml")
-          if german.exists():
-              german.unlink()
-
-          # Strip legacy root configuration sections and references from remaining lists.
-          config = Path("src/main/resources/config.yml")
-          if config.exists():
-              lines = config.read_text(encoding="utf-8").splitlines()
-              for key in ("varo", "uhc", "duels"):
-                  start = next((i for i, line in enumerate(lines) if line == key + ":"), -1)
-                  if start >= 0:
-                      end = next((i for i in range(start + 1, len(lines)) if re.match(r"^[A-Za-z0-9_-]+:\s*(?:#.*)?$", lines[i])), len(lines))
-                      del lines[start:end]
-              lines = [line for line in lines if not re.match(r"^\s*-\s*(?:varo|uhc|duels)\s*$", line, re.I)]
-              lines = [line.replace("survival-games, varo, uhc, duels", "survival-games")
-                           .replace("survival-games, varo, uhc", "survival-games")
-                           .replace("survival-games, uhc, duels", "survival-games")
-                           .replace("survival-games, varo", "survival-games") for line in lines]
-              config.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-          # Remove unsupported-mode docs and references from navigation.
-          for name in ("varo.md", "uhc.md", "duels.md"):
-              path = Path("docs") / name
-              if path.exists():
-                  path.unlink()
-          nav = Path("mkdocs.yml")
-          if nav.exists():
-              nav.write_text("\n".join(line for line in nav.read_text(encoding="utf-8").splitlines()
-                                          if not re.search(r"varo|uhc|duel", line, re.I)) + "\n", encoding="utf-8")
-
-          # Keep Apache 2.0 upstream attribution while documenting the LayHG fork maintenance.
-          Path("NOTICE").write_text(
-              "LayHG is a derivative work of SurvivalGames by Christian34, distributed under Apache License 2.0.\n"
-              "LaynerMC maintains the LayHG modifications. See LICENSE for the license terms.\n",
-              encoding="utf-8"
-          )
-
-          # Ensure the new entry point and project metadata are aligned.
-          plugin = Path("src/main/resources/plugin.yml")
-          text = plugin.read_text(encoding="utf-8")
-          text = text.replace("main: net.laynermc.layhg.LayHG", "main: net.laynermc.layhg.LayHG")
-          plugin.write_text(text, encoding="utf-8")
-
-          # The target is Paper 26.3 only; remove the old 1.21.11 compatibility test source set.
-          gradle = Path("build.gradle.kts")
-          text = gradle.read_text(encoding="utf-8")
-          text = re.sub(r"// the same tests once more on the oldest supported version[\s\S]*?(?=\ntasks \{)", "", text)
-          text = re.sub(r"    val test121Task = register<Test>\(\"test121\"\) \{[\s\S]*?\n    \}\n    check \{\n        dependsOn\(test121Task\)\n    \}\n", "", text)
-          text = text.replace('listOf(compileTestJava, named<JavaCompile>("compileTest121Java")).forEach', 'listOf(compileTestJava).forEach')
-          gradle.write_text(text, encoding="utf-8")
-          PY
+      - name: Refactor and remove legacy game modes
+        run: python3 scripts/refactor_layhg.py
 
       - name: Verify build and tests
         run: chmod +x gradlew && ./gradlew --no-daemon clean build
 
       - name: Commit refactor
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f .github/workflows/layhg-refactor.yml
+          rm -f .github/workflows/layhg-refactor.yml scripts/refactor_layhg.py
           git add -A
-          git commit -m "Refactor source namespace and finalize LayHG identity"
+          git commit -m "Refactor source namespace and finalize LayHG Survival Games-only plugin"
           git push origin "HEAD:${GITHUB_REF_NAME}"
