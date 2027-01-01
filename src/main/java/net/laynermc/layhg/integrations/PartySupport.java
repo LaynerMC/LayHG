@@ -12,6 +12,7 @@ public final class PartySupport {
     public PartySupport(LayHG plugin) { this.manager = new PartyManager(plugin); }
     public PartyManager getManager() { return manager; }
     public UUID getTeamParty(Player player) { return manager.getTeamParty(player); }
+    public boolean canControlTeam(Player player) { return manager.canControlTeam(player); }
     public void onLeaderJoined(Player leader, Game game) { manager.onLeaderJoined(leader, game); }
     public void reload() { manager.reload(); }
 }
