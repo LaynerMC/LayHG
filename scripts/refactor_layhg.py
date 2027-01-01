@@ -111,8 +111,10 @@ def clean_settings(s):
     s = s.replace(f"import {NEW_PACKAGE}.game.PlayHours;\n", "")
     s = s.replace(f"import {NEW_PACKAGE}.game.UhcGame;\n", "")
     s = re.sub(r'    private static final List<String> STRIKES = .*?;\n', "", s)
+    if "private static final Map<String, Predicate<String>> LISTS = Map.of();" in s:
+        return s
     return replace_between(s, "    /**\n     * the lists that can be changed, with the check of an entry\n     */",
-                           "    private static ConfigFile config()", 
+                           "    private static ConfigFile config()",
                            "    private static final Map<String, Predicate<String>> LISTS = Map.of();\n\n",
                            "legacy settings validators")
 edit("commands/CommandSettings.java", clean_settings)
@@ -374,8 +376,9 @@ if telemetry_test.exists():
     test = test.replace('        createArena("varo1", GameType.VARO, 4);\n', "")
     test = test.replace('assertEquals(Map.of("survival-games", 2, "varo", 1), plugin.getUsageStats().arenaTypes());',
                         'assertEquals(Map.of("survival-games", 2), plugin.getUsageStats().arenaTypes());')
-    test = replace_between(test, "    @Test\n    void theSetupOfTheServerIsDescribed()",
-                           "\n    @Test", "", "legacy telemetry setup test")
+    if "void theSetupOfTheServerIsDescribed()" in test:
+        test = replace_between(test, "    @Test\n    void theSetupOfTheServerIsDescribed()",
+                               "\n    @Test", "", "legacy telemetry setup test")
     test = test.replace("net.laynermc.layhg.game.VaroGame", "com.example.OtherPlugin")
     write(telemetry_test, test)
 
@@ -420,7 +423,8 @@ bounty_test = Path("src/test/java/net/laynermc/layhg/modules/BountyTest.java")
 if bounty_test.exists():
     test = read(bounty_test)
     test = test.replace(f"import {NEW_PACKAGE}.game.VaroGame;\n", "")
-    test = replace_between(test, "    @Test\n    void bountiesOfAVaroAreSaved()", "\n}", "", "Varo bounty persistence test")
+    if "void bountiesOfAVaroAreSaved()" in test:
+        test = replace_between(test, "    @Test\n    void bountiesOfAVaroAreSaved()", "\n}", "", "Varo bounty persistence test")
     write(bounty_test, test)
 
 # Convert the shared item-restriction tests from their former Varo fixture to Survival Games.
@@ -452,7 +456,8 @@ if replay_test.exists():
     test = read(replay_test)
     test = test.replace(f"import {NEW_PACKAGE}.game.VaroGame;\n", "")
     test = test.replace("GameType.VARO", "GameType.SURVIVAL_GAMES")
-    test = replace_between(test, "    // ---------------------------------------------------------------- Varo", "\n}", "", "Varo replay test section")
+    if "    // ---------------------------------------------------------------- Varo" in test:
+        test = replace_between(test, "    // ---------------------------------------------------------------- Varo", "\n}", "", "Varo replay test section")
     write(replay_test, test)
 
 # Remove any remaining tests that exercise deleted game modes, preserving shared test coverage.
