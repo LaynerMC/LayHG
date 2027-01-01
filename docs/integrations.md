@@ -25,9 +25,9 @@ with no bot and no extra plugin: in the settings of the channel, *Integrations >
 discord:
   enabled: true
   webhook-url: "https://discord.com/api/webhooks/..."
-  # start, win, elimination, varo-day, strike, achievement, season
-  events: [ start, win, varo-day, strike, season ]
-  games: [ survival-games, varo, uhc ]
+  # start, win, elimination, achievement, season
+  events: [ start, win, elimination, achievement, season ]
+  games: [ survival-games ]
   username: ""                      # empty: the name and picture of the webhook
   avatar-url: ""
 ```
@@ -105,7 +105,7 @@ server, party members) and can only play once they are visible again.
 
 ## Multiverse
 
-- **Multiverse-Core** doesn't import the worlds of the games (`sg_*`, `sgvaro_*`), so it doesn't change the game mode
+- **Multiverse-Core** doesn't import the worlds of the games (`sg_*`), so it doesn't change the game mode
   there or load them after a restart.
 - **Multiverse-Inventories** doesn't swap the inventories of players who are in a game; the plugin saves and
   restores them itself.

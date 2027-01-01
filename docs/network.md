@@ -33,7 +33,7 @@ network:
 - The game of the arena is created on start; there are no other games on the server.
 - Players who connect join the game right away, or watch it while it is running.
 - Players who can't play are turned away **before** they connect: the lobby is full, the game is running and nobody
-  may watch, they are out of the Varo or have no play time left today. Operators and players with
+  may watch, they are out of the game or are not eligible to join. Operators and players with
   `sg.network.bypass` always get in.
 - After the game, with `/sg leave` or when the play time is over, players are sent to `lobby-server`.
 - The **MOTD** of the server shows the state of the game (`SG;LOBBY;3;12;castle;survival-games`); the lobby server

@@ -2,8 +2,7 @@
 
 ## Installation
 
-The server needs Paper or Purpur 1.21.11 to 26.3 and **Java 25**, also for Paper 1.21.11, which itself still runs on
-Java 21 (see [requirements](index.md#requirements)).
+The server needs **Paper 26.3** and **Java 25** (see [requirements](index.md#requirements)).
 
 1. Download `LayHG-<version>.jar` and put it into the `plugins` folder of your server.
 2. Start the server. The plugin creates `plugins/LayHG/` with `config.yml`, `loot.yml`, the messages and the
@@ -34,7 +33,7 @@ Every arena plays on a map: a world folder that stays untouched; each game plays
 - **A world of the server:** `/sg arena create <name> --world <world>` copies it into `maps/`.
 - **Another arena's map:** `/sg arena create <name> --map <map>`; several arenas can share one map.
 - **A generated world:** `/sg arena create <name> --generate [--seed <seed>]`: a new random world for every game
-  (good for Varo).
+  (useful for large maps and custom terrain).
 
 ### Big maps
 
@@ -55,8 +54,7 @@ into the folder of the map (where its `region` folder is). Once empty chunks hav
 map keep the chunks that aren't in it empty instead of generating terrain there (`sg-map.yml` in the map). If you make
 a world border bigger after trimming, the area beyond it is generated anew.
 
-The game type is Survival Games unless you add `--type varo`, `--type uhc` or `--type duels` (a [UHC](uhc.md) arena gets a generated
-world). You can change it later with `/sg arena <name> type` or the button "Game type" of the arena in `/sg admin`.
+LayHG supports Survival Games only. Set the arena type to `survival-games` with `/sg arena <name> type survival-games` or use the "Game type" button in `/sg admin`.
 
 ## 2. Setting up the arena
 
@@ -71,7 +69,7 @@ stand at the right place and run:
 
 If the arena already has a game, a message offers to get it ready (`/sg arena <name> edit --prepare`): the game is
 removed while you edit and created again when you save. That only works while nobody is in the game; a running round
-can be stopped first, a Varo only after it is over.
+can be stopped first.
 
 `/sg arena save` saves the copy back into the map and teleports you back. Without spawn points the players spawn in a
 circle around the center (`spawn-circle-radius`).
@@ -112,11 +110,11 @@ the others in their next round.
   [Integrations](integrations.md#join-npcs)
 
 A round of Survival Games starts by itself once enough players are there; admins can start it right away with
-`/sg game <arena> start` (`--force`: with fewer players). A Varo starts with `/sg game <arena> start`.
+`/sg game <arena> start` (`--force`: with fewer players).
 
 `/sg leave` (or the leave item) leaves the game. `/sg arena <name> removegame` stops the game and creates no new one.
 
 ## Next
 
-- [Survival Games](survival-games.md) and [Varo](varo.md): how the games work
+- [Survival Games](survival-games.md): how rounds work
 - [Network](network.md): one game per server
