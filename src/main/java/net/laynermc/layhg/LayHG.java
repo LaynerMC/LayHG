@@ -39,7 +39,6 @@ import net.laynermc.layhg.modules.Quell;
 import net.laynermc.layhg.modules.Reaping;
 import net.laynermc.layhg.modules.BuildMode;
 import net.laynermc.layhg.modules.ChestLock;
-import net.laynermc.layhg.modules.Cosmetics;
 import net.laynermc.layhg.modules.GameModule;
 import net.laynermc.layhg.modules.GravityGrenade;
 import net.laynermc.layhg.modules.InventoryView;
@@ -145,7 +144,6 @@ public class LayHG extends JavaPlugin {
     private UsageStats usageStats;
     private Discord discord;
     private Seasons seasons;
-    private Cosmetics cosmetics;
 
     public static LayHG getInstance() {
         return instance;
@@ -168,7 +166,6 @@ public class LayHG extends JavaPlugin {
         this.discord = new Discord(this);
         this.achievements = new Achievements(this);
         this.seasons = new Seasons(this);
-        this.cosmetics = new Cosmetics(this);
         this.leaderboards = new Leaderboards(this);
         this.inventoryView = new InventoryView(this);
         this.kits = new Kits(this);
@@ -210,8 +207,7 @@ public class LayHG extends JavaPlugin {
         register(new PlayerListener(this), new ProtectionListener(this), new TeleportListener(this),
                 new CommandListener(this),
                 new Menu.ChestListener(), buildMode, backpack, new ChestLock(this), gravityGrenade, new ToxicRain(this),
-                new ForceField(this), stats, inventoryView, leaderboards, new Restrictions(this), replays, replays.getRecordingListener(),
-                cosmetics);
+                new ForceField(this), stats, inventoryView, leaderboards, new Restrictions(this), replays, replays.getRecordingListener());
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new SgExpansion(this).register();
         }
@@ -567,10 +563,6 @@ public Kits getKits() {
 
     public Seasons getSeasons() {
         return seasons;
-    }
-
-    public Cosmetics getCosmetics() {
-        return cosmetics;
     }
 
     public Telemetry getTelemetry() {

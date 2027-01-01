@@ -261,29 +261,6 @@ modules:
     chance: 30
     # damage every 2 seconds (2 = one heart)
     damage: 1.0
-  cosmetics:
-    # the players choose an effect for their kills, a trail for their arrows and an effect for their wins
-    # (/sg cosmetics) - kept with the statistics (stats.enabled), so a MySQL database shares them in a network
-    enabled: true
-    games: [ survival-games ]
-    # how a cosmetic is unlocked: free, a price (money of an economy plugin), achievement:<achievement> or permission
-    # (only with the permission) - the permission sg.cosmetic.<name> (sg.cosmetic.* for all) always unlocks it
-    unlock:
-      blood: free
-      hearts: 250
-      firework: 500
-      lightning: 1000
-      souls: achievement:hunter
-      explosion: achievement:unstoppable
-      flames: free
-      notes: 250
-      magic: 500
-      soul-flames: 750
-      stars: achievement:rampage
-      flame-ring: 500
-      music: 750
-      totem: achievement:first_win
-      starfall: achievement:champion
   betting:
     # spectators (also players who are out) bet money (economy plugin via Vault) on the winner: /sg bet <player>
     # <amount> bets on his team. The odds come from the Elo ratings of the teams alive (minus the margin of the house)

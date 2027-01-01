@@ -1428,7 +1428,7 @@ public abstract class Game {
             plugin.getStats().add(killer.getUuid(), killer.getName(), getType(), Stat.KILLS);
             plugin.getAchievements().onKill(this, killer);
             Rewards.give(plugin, this, killer.getUuid(), killer.getName(), EconomySupport.Reward.KILL);
-            plugin.getCosmetics().onKill(this, killer.getUuid(), participant.getUuid());
+
         }
         plugin.getBounty().onEliminated(this, participant, killer);
         plugin.getFallen().onEliminated(this, participant);
@@ -1518,7 +1518,7 @@ public abstract class Game {
                     .filter(player -> winner.isMember(player.getUniqueId())).toList();
             plugin.getInventoryView().onEnd(this, inGame);
             Rewards.fireworks(plugin, this, inGame, winner.getColor());
-            plugin.getCosmetics().onWin(this, inGame);
+
         }
         for (Participant participant : participants.values()) {
             Rewards.give(plugin, this, participant.getUuid(), participant.getName(), EconomySupport.Reward.GAME);
