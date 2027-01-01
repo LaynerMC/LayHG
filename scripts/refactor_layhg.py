@@ -383,6 +383,14 @@ class PrefixTest extends PluginTestBase {
 }
 """)
 
+# Remove the Varo-only persistence test from the shared bounty module tests.
+bounty_test = Path("src/test/java/net/laynermc/layhg/modules/BountyTest.java")
+if bounty_test.exists():
+    test = read(bounty_test)
+    test = test.replace(f"import {NEW_PACKAGE}.game.VaroGame;\n", "")
+    test = replace_between(test, "    @Test\n    void bountiesOfAVaroAreSaved()", "\n}", "", "Varo bounty persistence test")
+    write(bounty_test, test)
+
 # Verify the removed implementations are no longer present or referenced.
 for path in (Path("src/main/java"), Path("src/test/java")):
     for file in path.rglob("*.java"):
