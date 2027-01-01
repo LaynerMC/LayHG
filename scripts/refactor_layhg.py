@@ -340,7 +340,7 @@ if messages_path.exists():
         cleaned.append(line)
     write(messages_path, "\n".join(cleaned) + "\n")
     text = read(messages_path)
-    text = text.replace(" (the map stays in maps/, a saved Varo and its world are deleted)", " (the map stays in maps/)")
+    text = text.replace(", a saved Varo and its world are deleted", "")
     text = text.replace("sets the game type (survival-games, varo)", "sets the game type (survival-games)")
     text = text.replace("stops the game (Varo is saved)", "stops the game")
     write(messages_path, text)
