@@ -78,7 +78,7 @@ public class Quell extends GameModule {
         String rule = chosen.remove(arena.getName().toLowerCase(Locale.ROOT));
         if (!isEnabled(arena) && rule == null) return null;
         int round = arena.addRound();
-        List<String> rules = getRules();
+        List<String> rules = getRules().stream().filter(name -> !name.equalsIgnoreCase("kits")).toList();
         if (rule == null && !rules.isEmpty()) {
             int every = config().getInt("every", 25);
             boolean quell = every > 0 && round % every == 0

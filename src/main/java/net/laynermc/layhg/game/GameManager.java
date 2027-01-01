@@ -290,7 +290,10 @@ public class GameManager {
                 return null;
             }
         }
-        if (next instanceof SurvivalGame survivalGame) survivalGame.closeVoting();
+        if (next instanceof SurvivalGame survivalGame) {
+            survivalGame.closeVoting();
+            game.transferScenarioTo(survivalGame);
+        }
         game.moveLobby(next);
         removeGame(game);
         Arena old = game.getArena();

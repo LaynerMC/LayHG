@@ -75,6 +75,13 @@ public class SurvivalGame extends RoundGame {
         return plugin.getFileManager().getConfigFile().getBoolean("scenario-voting.enabled", true);
     }
 
+    /** Preserve the lobby scenario decision when map voting moves its players. */
+    void transferScenarioTo(SurvivalGame next) {
+        next.scenarioVotes.clear();
+        next.scenarioVotes.putAll(scenarioVotes);
+        next.setQuell(quell);
+    }
+
     private void finishScenarioVoting() {
         if (!scenarioVotingEnabled() || scenarioVotes.isEmpty()) return;
         java.util.List<String> options = scenarioOptions().stream()
