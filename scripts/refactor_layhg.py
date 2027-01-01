@@ -398,22 +398,20 @@ if restrictions_test.exists():
     test = test.replace(f"import {NEW_PACKAGE}.game.VaroGame;\n", "")
     test = test.replace("Rules for items in a Varo:", "Rules for items in Survival Games:")
     test = test.replace("private VaroGame game;", "private SurvivalGame game;")
-    test = test.replace('        config().set("varo.start-countdown", 1);\n', "")
-    test = test.replace('        config().set("varo.combat-radius", 0);\n', "")
-    test = test.replace('        game = (VaroGame) createGame("varo1", GameType.VARO, 3);',
-                        '        config().set("survival-games.lobby-countdown", 1);\n'
+    test = re.sub(r'^\s*config\(\)\.set\("varo\.[^"]+", .*?\);\n', "", test, flags=re.M)
+    test = test.replace('game = (VaroGame) createGame("varo1", GameType.VARO, 3);',
+                        'config().set("survival-games.lobby-countdown", 1);\n'
                         '        config().set("survival-games.start-countdown", 1);\n'
                         '        config().set("survival-games.grace-period", 0);\n'
                         '        config().set("modules.restrictions.games", List.of("survival-games"));\n'
                         '        game = (SurvivalGame) createGame("arena1", GameType.SURVIVAL_GAMES, 3);')
-    test = test.replace("varo1", "arena1")
-    test = test.replace("        // Survival Games isn't in modules.restrictions.games\n", "        config().set(\"modules.restrictions.games\", List.of());\n")
-                        '        config().set("modules.restrictions.games", List.of());\n')
-    test = test.replace('execute(alex, "sg join arena1");', 'execute(alex, "sg join arena2");')
-    test = test.replace('execute(bob, "sg join arena1");', 'execute(bob, "sg join arena2");')
+    test = test.replace('"varo1"', '"arena1"')
+    test = test.replace("// Survival Games isn't in modules.restrictions.games",
+                        'config().set("modules.restrictions.games", List.of());')
     test = test.replace('SurvivalGame sg = (SurvivalGame) createGame("arena1", GameType.SURVIVAL_GAMES, 4);',
                         'SurvivalGame sg = (SurvivalGame) createGame("arena2", GameType.SURVIVAL_GAMES, 4);')
-    test = test.replace('"sg join arena1"', '"sg join arena2"')
+    test = test.replace('execute(alex, "sg join arena1");', 'execute(alex, "sg join arena2");')
+    test = test.replace('execute(bob, "sg join arena1");', 'execute(bob, "sg join arena2");')
     write(restrictions_test, test)
 
 # Remove any remaining tests that exercise deleted game modes, preserving shared test coverage.
