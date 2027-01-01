@@ -31,9 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * The games of the arenas (at most one per arena). Arenas with auto-game get their game when the server starts, a
- * Varo also gets it back if it was running (games/&lt;arena&gt;.yml). A round of Survival Games is followed by the next
- * one.
+ * The games of the arenas (at most one per arena). Arenas with auto-game get their game when the server starts. A round of Survival Games is followed by the next one.
  * <p>
  * The map of a game is copied off the server thread: before the first game of an arena is created
  * ({@link #createGameLater(Arena)}), and for the next round while a round is running ({@link #prepareWorld(Arena)}).
@@ -74,8 +72,7 @@ public class GameManager {
     public void createAutoGames() {
         if (plugin.getNetworkManager().isLobby()) return;
         for (Arena arena : plugin.getArenaManager().getArenas()) {
-            boolean savedVaro = arena.getType() == GameType.VARO && VaroGame.getFile(arena).isFile();
-            if (!arena.hasAutoGame() && !savedVaro || getGame(arena) != null) continue;
+            if (!arena.hasAutoGame() || getGame(arena) != null) continue;
             if (!arena.isPlayable()) {
                 Debug.warn("Couldn't create the game of arena '" + arena.getName() + "', its setup is missing: "
                         + arena.getMissingSetup().stream().map(I::plain).toList());
@@ -94,7 +91,6 @@ public class GameManager {
      * @return a new world for a game of the arena (a Varo keeps its world, a round of Survival Games gets a new copy)
      */
     private static GameWorld newWorld(Arena arena) {
-        if (arena.getType() == GameType.VARO) return arena.createWorld(arena.getName(), true);
         return arena.createWorld(arena.getName() + "_"
                 + Integer.toHexString(ThreadLocalRandom.current().nextInt(0x1000, 0x10000)), false);
     }
@@ -105,7 +101,7 @@ public class GameManager {
      */
     GameWorld takeWorld(Arena arena) {
         GameWorld world = prepared.remove(key(arena));
-        if (world != null && world.isKept() == (arena.getType() == GameType.VARO)) return world;
+        if (world != null && !world.isKept()) return world;
         if (world != null) world.unload();
         return newWorld(arena);
     }
@@ -172,12 +168,7 @@ public class GameManager {
      * @return the new game of the arena (check {@link #getGame(Arena)} and {@link Arena#isPlayable()} first)
      */
     public Game createGame(Arena arena) {
-        Game game = switch (arena.getType()) {
-            case SURVIVAL_GAMES -> new SurvivalGame(plugin, arena);
-            case VARO -> new VaroGame(plugin, arena);
-            case UHC -> new UhcGame(plugin, arena);
-            case DUELS -> new DuelsGame(plugin, arena);
-        };
+        Game game = new SurvivalGame(plugin, arena);
         games.put(key(arena), game);
         this.sorted = null;
         // the copy of the lobby world is made now, not while the first player joins
@@ -314,59 +305,6 @@ public class GameManager {
     }
 
     /**
-     * ends the Varo and starts it again from the lobby: new world, everybody alive without kills and play time
-     *
-     * @param keepTeams true: the teams take part again
-     * @return the new game
-     */
-    public VaroGame resetVaro(VaroGame game, boolean keepTeams) {
-        List<GamePlayer> members = game.getMembers();
-        removeGame(game);
-        plugin.getBounty().refundAll(game);
-        game.deleteData();
-        VaroGame next = (VaroGame) createGame(game.getArena());
-        if (keepTeams) next.takeOver(game);
-        for (GamePlayer member : members) {
-            if (member.getPlayer().isOnline() && member.getGame() == null) next.join(member);
-        }
-        return next;
-    }
-
-    /**
-     * a backup takes the place of the world and the saved game of the Varo of the arena (it may have no game right
-     * now) - everybody leaves the game, who can play in the restored game joins it again
-     *
-     * @return the game as it was when the backup was made
-     * @throws IOException the backup couldn't be unpacked (the arena has no game then - restore another backup)
-     */
-    public VaroGame restoreVaro(Arena arena, File backup) throws IOException {
-        // the game goes on and nothing is deleted for a backup that can't bring the world back
-        if (!Backups.hasWorld(backup)) throw new IOException("The backup doesn't contain the world: " + backup);
-        Game game = getGame(arena);
-        List<GamePlayer> members = game == null ? List.of() : game.getMembers();
-        // their money has been taken or paid back since the backup
-        Map<UUID, Map<UUID, Double>> bounties = game == null ? null : new HashMap<>(game.getBounties());
-        if (game != null) {
-            removeGame(game);
-            if (game.getGameWorld().getWorld() != null) throw new IOException("the world of the game is still loaded");
-        }
-        VaroGame.restore(arena, backup);
-        VaroGame next = (VaroGame) createGame(arena);
-        if (bounties != null) {
-            next.getBounties().clear();
-            next.getBounties().putAll(bounties);
-            next.save();
-        }
-        for (GamePlayer member : members) {
-            Player player = member.getPlayer();
-            if (player.isOnline() && member.getGame() == null && next.getJoinDenial(player.getUniqueId()) == null) {
-                next.join(member);
-            }
-        }
-        return next;
-    }
-
-    /**
      * joins the game of the arena, otherwise watches it while it is running - a party leader takes the members of
      * their party into the lobby
      *
@@ -403,7 +341,7 @@ public class GameManager {
                 return;
             }
             if (!game.join(gamePlayer)) return;
-            // only into the lobby - in a Varo everybody comes back on his own
+            // Party members join together in the lobby.
             for (GamePlayer follower : followers) {
                 if (game.getState() != GameState.LOBBY || !game.isJoinable()) break;
                 if (game.getJoinDenial(follower.getPlayer().getUniqueId()) != null) continue;
@@ -420,7 +358,7 @@ public class GameManager {
     }
 
     /**
-     * @return a game the player can join (a Varo he takes part in first, then the lobby with the most players)
+     * @return the most suitable Survival Games lobby.
      */
     @Nullable
     public Game findJoinableGame(Player player) {
@@ -429,14 +367,11 @@ public class GameManager {
 
     /**
      * @param players the player and the members of his party who join with him
-     * @return a game the player can join (a Varo he takes part in first, then the lobby with the most players -
+     * @return a game the player can join (the lobby with the most players -
      * preferably with room for all of them)
      */
     @Nullable
     public Game findJoinableGame(Player player, int players) {
-        for (Game game : getGames()) {
-            if (game instanceof VaroGame varo && varo.canRejoin(player.getUniqueId())) return game;
-        }
         Comparator<Game> mostPlayers = Comparator.comparingInt(g -> g.getParticipants().size());
         Game game = getGames().stream().filter(Game::isJoinable)
                 .filter(g -> g.getParticipants().size() + players <= g.getMaxPlayers())
@@ -448,7 +383,7 @@ public class GameManager {
     }
 
     /**
-     * the plugin is disabled: all games stop (the Varos are saved)
+     * Stops all active games and unloads prepared worlds.
      */
     public void stopAll() {
         for (Game game : new ArrayList<>(games.values())) {
