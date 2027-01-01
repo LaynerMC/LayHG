@@ -25,14 +25,21 @@ jobs:
       - name: Refactor and remove legacy game modes
         run: python3 scripts/refactor_layhg.py
 
-      - name: Verify build and tests
-        run: chmod +x gradlew && ./gradlew --no-daemon clean build
-
-      - name: Commit refactor
+      - name: Persist the refactor before validation
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply LayHG Survival Games-only refactor"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Verify build and tests
+        timeout-minutes: 15
+        run: chmod +x gradlew && ./gradlew --no-daemon clean build
+
+      - name: Remove temporary refactor tooling
+        run: |
           rm -f .github/workflows/layhg-refactor.yml scripts/refactor_layhg.py
           git add -A
-          git commit -m "Refactor source namespace and finalize LayHG Survival Games-only plugin"
+          git commit -m "Remove temporary LayHG refactor tooling"
           git push origin "HEAD:${GITHUB_REF_NAME}"
