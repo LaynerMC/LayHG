@@ -88,12 +88,14 @@ class StatsTest extends PluginTestBase {
     void topShowsTheBestPlayers() {
         playRound();
         execute(alex, "sg top kills");
+        server.getScheduler().performOneTick();
         var messages = messages(alex);
         assertContains(messages, "Top Kills (all games)");
         assertContains(messages, "#1 Steve - 1");
         assertNotContains(messages, "Alex");
 
         execute(alex, "sg top wins survival-games");
+        server.getScheduler().performOneTick();
         assertContains(messages(alex), "Top Wins (Survival Games)");
         assertContains(messages(alex), "#1 Steve - 1");
         execute(alex, "sg top points");
