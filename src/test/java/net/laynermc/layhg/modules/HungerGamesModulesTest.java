@@ -376,7 +376,7 @@ class HungerGamesModulesTest extends PluginTestBase {
         assertNull(game.getQuell());
         PlayerMock admin = addAdmin("Admin");
         execute(admin, "sg game arena1 quell");
-        assertContains(messages(admin), "The rules of the quells: no-grace, nowhere-to-hide, sudden-border, no-refill");
+        assertContains(messages(admin), "The rules of the quells: kits, no-grace, nowhere-to-hide, sudden-border, no-refill");
         execute(admin, "sg game arena1 quell nothing");
         assertContains(messages(admin), "There is no rule nothing.");
         execute(steve, "sg join arena1");
