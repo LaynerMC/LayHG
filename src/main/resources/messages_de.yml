@@ -940,3 +940,5 @@ discord_killed_by: '{0} (getötet von {1})'
 discord_achievement: '{0} hat den Erfolg {1} freigeschaltet: {2}'
 
 command_scenarios: 'öffnet das Menü zur Szenario-Abstimmung'
+
+command_party_help: 'zeigt die Party-Befehle an'
