@@ -938,3 +938,5 @@ discord_game_started: '{0} hat in {1} mit {2} Spielern begonnen: {3}'
 discord_game_won: '{0} Kills: {1}'
 discord_killed_by: '{0} (getötet von {1})'
 discord_achievement: '{0} hat den Erfolg {1} freigeschaltet: {2}'
+
+command_scenarios: 'öffnet das Menü zur Szenario-Abstimmung'
