@@ -12,7 +12,7 @@ public final class PartyCommand {
     public PartyCommand(PartyManager parties){this.parties=parties;}
     private Player target(Player sender,String name){Player p=Bukkit.getPlayerExact(name);if(p==null)sender.sendMessage("§8[§bParty§8] §cThat player is not online.");return p;}
     @Command("party")
-    @CommandDescription("party_help")
+    @CommandDescription("command_party_help")
     public void help(Player p){p.sendMessage("§8[§bParty§8] §b/party invite|accept|deny <player>");p.sendMessage("§b/party list|chat|leave|disband");p.sendMessage("§b/party promote|kick <player>");}
     @Command("party invite <player>")
     public void invite(Player p,@Argument("player") String name){Player t=target(p,name);if(t!=null)parties.invite(p,t);}
