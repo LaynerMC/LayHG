@@ -83,7 +83,7 @@ public class CommandLayHG {
     }
 
     @Command(ROOT + " scenarios")
-    @CommandDescription("Open the scenario voting menu")
+    @CommandDescription("command_scenarios")
     public void scenariosCmd(Player player) {
         if (!(plugin().getUser(player).getGame() instanceof SurvivalGame game)
                 || game.getState() != GameState.LOBBY || !game.scenarioVotingEnabled()
