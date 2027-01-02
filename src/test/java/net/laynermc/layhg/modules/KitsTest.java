@@ -92,6 +92,7 @@ class KitsTest extends PluginTestBase {
     void playersChooseAKitInTheLobbyAndGetItAtTheStart() {
         createKit("Warrior");
         createGame();
+        game.setQuell("kits");
         execute(steve, "sg join arena1");
         execute(alex, "sg join arena1");
         assertTrue(Items.is(steve.getInventory().getItem(4), Items.KITS), "the kit item in the lobby");
@@ -110,6 +111,7 @@ class KitsTest extends PluginTestBase {
         createKit("Warrior");
         createKit("Vip", "--permission");
         createGame();
+        game.setQuell("kits");
         FakeForms forms = new FakeForms();
         plugin.setBedrockForms(forms);
         execute(steve, "sg join arena1");
@@ -136,6 +138,7 @@ class KitsTest extends PluginTestBase {
         createKit("Vip", "--permission");
         assertContains(messages(admin), "Players need the permission sg.kit.vip for it.");
         createGame();
+        game.setQuell("kits");
         execute(steve, "sg join arena1");
         PlayerMock vip = addPlayer("Vip", "sg.kit.vip");
         execute(vip, "sg join arena1");
@@ -154,6 +157,7 @@ class KitsTest extends PluginTestBase {
         createKit("Warrior");
         config().set("modules.kits.default", "warrior");
         createGame();
+        game.setQuell("kits");
         execute(steve, "sg join arena1");
         execute(alex, "sg join arena1");
         begin();
