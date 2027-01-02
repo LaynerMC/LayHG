@@ -33,7 +33,7 @@ class MenusTest extends PluginTestBase {
         config().set("survival-games.map-voting.enabled", false);
         plugin.setBedrockForms(forms);
         admin = addAdmin("Admin");
-        steve = addPlayer("Steve");
+        steve = addPlayer("Steve", net.laynermc.layhg.replay.Replays.PERMISSION);
     }
 
     private void click(PlayerMock player, String button) {
@@ -54,7 +54,7 @@ class MenusTest extends PluginTestBase {
     void theMainMenuOfPlayers() {
         execute(steve, "sg");
         assertEquals("LayHG", FakeForms.plain(forms.last().getTitle()));
-        assertEquals(List.of("Play", "Statistics", "Top players", "Achievements", "Cosmetics", "Help"),
+        assertEquals(List.of("Play", "Statistics", "Top players", "Achievements", "Replays", "Help"),
                 forms.buttons());
         assertTrue(forms.lore("Help").contains("Version " + plugin.getPluginMeta().getVersion()));
 
