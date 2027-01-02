@@ -940,3 +940,5 @@ discord_killed_by: '{0} (killed by {1})'
 discord_achievement: '{0} has unlocked the achievement {1}: {2}'
 
 command_scenarios: 'opens the scenario voting menu'
+
+command_party_help: 'shows party commands'
