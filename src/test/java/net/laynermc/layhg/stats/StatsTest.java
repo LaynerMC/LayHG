@@ -96,8 +96,9 @@ class StatsTest extends PluginTestBase {
 
         execute(alex, "sg top wins survival-games");
         server.getScheduler().performOneTick();
-        assertContains(messages(alex), "Top Wins (Survival Games)");
-        assertContains(messages(alex), "#1 Steve - 1");
+        var wins = messages(alex);
+        assertContains(wins, "Top Wins (Survival Games)");
+        assertContains(wins, "#1 Steve - 1");
         execute(alex, "sg top points");
         assertContains(messages(alex), "Unknown statistic points");
     }
