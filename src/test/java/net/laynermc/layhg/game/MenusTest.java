@@ -54,7 +54,7 @@ class MenusTest extends PluginTestBase {
     void theMainMenuOfPlayers() {
         execute(steve, "sg");
         assertEquals("LayHG", FakeForms.plain(forms.last().getTitle()));
-        assertEquals(List.of("Play", "Statistics", "Top players", "Achievements", "Cosmetics", "Replays", "Help"),
+        assertEquals(List.of("Play", "Statistics", "Top players", "Achievements", "Cosmetics", "Help"),
                 forms.buttons());
         assertTrue(forms.lore("Help").contains("Version " + plugin.getPluginMeta().getVersion()));
 
